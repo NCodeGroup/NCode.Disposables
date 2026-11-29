@@ -1,6 +1,6 @@
 # 0039. Fork pull request workflows run for established contributors
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 0052)
 - **Date:** 2026-11-27
 
 ## Context

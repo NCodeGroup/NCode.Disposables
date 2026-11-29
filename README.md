@@ -1,5 +1,6 @@
+<!-- template:readme-header -->
 <p align="center">
-  <img src="NCodeGroup.png" alt="NCode" width="96" height="96">
+  <img src="NCodeGroup.png" alt="NCode Group" width="96" height="96">
 </p>
 
 <h1 align="center">NCode.Disposables</h1>
@@ -13,16 +14,20 @@
   <a href="https://www.nuget.org/packages/NCode.Disposables/"><img alt="NuGet downloads" src="https://img.shields.io/nuget/dt/NCode.Disposables?logo=nuget"></a>
   <a href="https://github.com/NCodeGroup/NCode.Disposables/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI" src="https://github.com/NCodeGroup/NCode.Disposables/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="https://www.nuget.org/packages/NCode.Disposables#supportedframeworks-body-tab"><img alt="Target framework" src="https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FNCode.Disposables%2Fmain%2Fsrc%2FNCode.Disposables%2FNCode.Disposables.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4"></a>
+  <a href="https://disposables.ncode.io/"><img alt="Documentation" src="https://img.shields.io/badge/docs-disposables.ncode.io-512BD4"></a>
   <a href="LICENSE.txt"><img alt="License" src="https://img.shields.io/github/license/NCodeGroup/NCode.Disposables"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/NCodeGroup/NCode.Disposables"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/NCodeGroup/NCode.Disposables/badge"></a>
   <a href="https://www.bestpractices.dev/projects/17114"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17114/badge"></a>
 </p>
+<!-- /template:readme-header -->
 
 Cleanup in .NET often needs more than one `using` statement: undoing a registration, disposing several resources in the right order, handing one expensive resource to several owners, or disposing a UI object on its own thread. NCode.Disposables gives each of these a small type behind the `Disposable` and `AsyncDisposable` factories, each with an `IAsyncDisposable` counterpart except the flag and the lock scopes.
 
 This page is the full guide; nuget.org shows the shorter [package readme](src/NCode.Disposables/README.md).
 
 The [documentation site](https://disposables.ncode.io/) has a quick start, a picker that finds the type for your situation, a guide for each task, the rules behind them, a behavior reference of every disposable and an API map of every public member.
+
+Issues and discussion are welcome, and code is by invitation while the design settles, as [CONTRIBUTING.md](CONTRIBUTING.md) says.
 
 ## Installation
 
@@ -599,5 +604,6 @@ Every class runs its cleanup at most once, even when several threads dispose it 
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
 - [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
 - [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
+- [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release, from 1.0.0 on.
 - [LICENSE.txt](LICENSE.txt): Apache License 2.0, copyright NCode Group.

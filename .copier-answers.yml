@@ -1,19 +1,26 @@
 # Written by Copier; never edit by hand. Change an answer with .template\Update-Project.ps1 -Data.
-_commit: v0.122.0
+_commit: v0.145.0
 _src_path: https://github.com/NCodeGroup/project-template.git
 author_name: NCode Group
 best_practices_project: '17114'
 build_command: dotnet build
 code_review: true
 conduct_contact: ''
+contributions: curated
 coverage_gate: false
 csharp_format: true
-git_host: github
+docs_url: https://disposables.ncode.io/
 license: Apache-2.0
+main_project: src/NCode.Disposables/NCode.Disposables.csproj
 nuget_package: true
 package_icon: NCodeGroup.png
-project_description: ''
+project_description: 'Building blocks for IDisposable and IAsyncDisposable in .NET:
+    run an action on dispose, dispose many resources in reverse order, hold a swappable,
+    serial or single-assignment resource, guard a resource until ownership moves on,
+    cancel on dispose, share a resource through reference-counted leases, scope a
+    lock, and dispose on a synchronization context.'
 project_name: NCode.Disposables
+repository: NCodeGroup/NCode.Disposables
 stack: dotnet
 test_command: dotnet test
 uses_node: false

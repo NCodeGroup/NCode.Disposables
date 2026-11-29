@@ -114,6 +114,10 @@ jobs:
               $url = @(gh issue create --title $issueTitle --body "``$branch`` raises ``PackageValidationBaselineVersion`` to $env:VERSION. Its pull request link follows.")[-1]
               if ($LASTEXITCODE) { throw "gh issue create failed with exit code $LASTEXITCODE." }
               $number = $url.Split('/')[-1]
+              # The type the organization's forms give a chore (the template's ADR-0042 and ADR-0049). A repository
+              # without issue types refuses it: the issue is filed, so warn and go on.
+              $typeOutput = (@(gh api -X PATCH "repos/$env:GH_REPO/issues/$number" -f type=Task 2>&1 | ForEach-Object { "$_".Trim() }) -join ' ').Trim()
+              if ($LASTEXITCODE) { "::warning::Couldn't give issue #$number the type Task (gh api exited with code ${LASTEXITCODE}: $typeOutput); it is filed without a type."; $global:LASTEXITCODE = 0 }
           }
           $link = "$env:GITHUB_SERVER_URL/$env:GH_REPO/compare/$env:DEFAULT_BRANCH...${branch}?quick_pull=1&title=$([uri]::EscapeDataString($title))&body=$([uri]::EscapeDataString("$body`n`nCloses #$number"))"
           gh issue edit $number --body "``$branch`` raises ``PackageValidationBaselineVersion`` to $env:VERSION, which nuget.org now lists. [Open its pull request]($link): opening it starts CI and NCode Review's review, and merging it closes this issue (the template's ADR-0150 and ADR-0036)."

@@ -1,6 +1,6 @@
 # 0044. A fork's pull request merges without a bypass
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 0047 and 0056)
 - **Date:** 2026-11-28
 - **Amends:** 0005, 0020, 0022 and 0030
 
@@ -82,8 +82,11 @@ baseline ruleset.
 - Each pull request costs Actions minutes for CodeQL.
 - A new project's baseline run turns default setup off and adds the rule right after the first push, so ADR-0030's
   no-language case doesn't arise with the workflow.
-- An existing project's Analyze jobs fail between its template update and the baseline run, because GitHub refuses the
-  workflow's results while default setup is on. The update's note says to run the baseline once the update merges.
+- An existing project's update pull request fails its Analyze jobs while default setup is on, because GitHub refuses
+  the workflow's results, and the baseline turns default setup off only once the workflow is on the default branch.
+  The update's note says to turn it off before the update merges, with
+  `gh api -X PATCH repos/<owner>/<name>/code-scanning/default-setup -f state=not-configured`, and to run the baseline
+  once it merges ([#615](https://github.com/NCodeGroup/project-template/issues/615)).
 - A language default setup analyzed that needs a build (Go, Swift, Kotlin) goes unanalyzed until the project adds an
   Analyze job for it, which the baseline's line names.
 - An organization security configuration that enforces default setup makes the baseline fail or report until an owner

@@ -22,8 +22,9 @@
 
       Template-owned  Replaced by the new version. A local edit to one is discarded and a deleted one is
                       restored; the script lists both. A template-owned file that an earlier version's
-                      _skip_if_exists kept from updates, such as docs/decisions/project-template/README.md, is
-                      reset first, discarding a local edit, and listed as refreshed.
+                      _skip_if_exists kept from updates, such as NCodeGroup.png or
+                      docs/decisions/project-template/README.md, is reset first, discarding a local edit, and
+                      listed as refreshed.
                       A file the update leaves as the project had it, such as an edit the new version also
                       makes or a deleted file it also deletes, is listed under none of these.
                       An action pin, a uses: <action>@<sha> # <version> line, that the project moved past
@@ -89,7 +90,7 @@
     says to move such a job into a workflow of its own (the template's ADR-0026). When it has release-provenance.yml or
     raise-baseline.yml and a publish.yml that doesn't call one of them, or either, it warns that no release gets its
     provenance or baseline pull request (the template's ADR-0151). When the project has version.json, it also warns
-    about a publish.yml or a .gitlab-ci.yml that packs without -p:PublicRelease=true and, when
+    about a publish.yml that packs without -p:PublicRelease=true and, when
     build/ProjectTemplate.props references Nerdbank.GitVersioning, as a library's does, names the files that
     reference it themselves (the template's ADR-0138).
     It also names each job of the project's own workflows, other than publish.yml, that builds, packs, tests without --no-build or pushes packages with an actions/checkout step without fetch-depth: 0 whose folder holds such a step's working directory (its working-directory:, or the job's or the workflow's defaults:), on which Nerdbank.GitVersioning fails the build, or with a -p:Version argument, which it ignores; when it can't tell which checkout a step runs in, it names each shallow checkout of the job.
@@ -103,16 +104,32 @@
     to run.
     When the project has no LICENSE or COPYING file at its root, it warns, also when the project is already up to
     date: for a blank license answer it prints the -Data @{ license = 'Apache-2.0' } that adds one, and for any other
-    answer it says to add that license's text (the template's ADR-0024). A project from before the license question
+    answer it says to add that license's text (the template's ADR-0024). A Proprietary answer, which reserves every
+    right on purpose, is never warned about (the template's ADR-0054). A project from before the license question
     gets a blank answer, never copier.yml's Apache-2.0 default.
+    A project from before the contributions question gets copier.yml's default, curated for a NuGet library and
+    maintainers otherwise, never open, and the update says which it recorded and prints the
+    -Data @{ contributions = '<open|curated|maintainers>' } that chooses another; an answer -Data gives says nothing
+    (the template's ADR-0052).
+    For a maintainers project, when the update writes README.md, CONTRIBUTING.md or docs/replies.md, which the
+    project lacks, it reads whether the repository is private from GitHub, gh api repos/<owner>/<repo> --jq .private
+    for the repository the origin remote names, so a private one says it is private, not public for transparency;
+    -Data @{ private_repository = $true } answers it instead. When GitHub can't say, the files keep the public wording,
+    and the update names them and says why (the template's ADR-0052).
     When best_practices_project is set and README.md doesn't show the project's OpenSSF Best Practices badge, it prints
     the line to add, also when the project is already up to date.
+    For a .NET library, it renders the header block of README.md again, the lines between <!-- template:readme-header -->
+    and <!-- /template:readme-header -->, from the answers with .template/Test-Readme.ps1 -Fix, leaving every other line
+    as it is, and never adds the block to a README.md without it (the template's ADR-0055). When .template/Test-Readme.ps1
+    still finds a gap, such as no block or a section missing, it names each and says that /plan-template-update plans the
+    step that brings README.md to the layout, also when the project is already up to date. A library without a
+    repository answer gets the GitHub repository its origin remote names.
     When SECURITY.md, or the template's change to it that the update shows, says releases are immutable and a workflow
     in .github/workflows runs on a release event or uploads release assets, whose releases the template's
     tools/Set-RepositoryBaseline.ps1 leaves mutable, it says to delete or leave out that paragraph, also when the
     project is already up to date (the template's ADR-0028).
     With NCode Review, when .github/workflows/code-review.yml pins NCodeGroup/code-review before v1.5.0, passes no approve: true or passes approve: true without approver-private-key, or AGENTS.md's Landing section doesn't say draft: yes, it says what to change, to store the approver's key with tools/Enable-CodeReview.ps1 -ApproverPrivateKeyPath from NCodeGroup/code-review and to run the template's tools/Set-RepositoryBaseline.ps1 again, also when the project is already up to date (the template's ADR-0022 and ADR-0036).
-    When the update adds .github/workflows/codeql.yml, it says to run tools/Set-RepositoryBaseline.ps1 once the update merges, which turns CodeQL's default setup off, since GitHub refuses the workflow's results until then (the template's ADR-0044).
+    When the update adds .github/workflows/codeql.yml, it says to run tools/Set-RepositoryBaseline.ps1 once the update merges, which turns CodeQL's default setup off, since GitHub refuses the workflow's results until then (the template's ADR-0044). It leaves .github/workflows/codeql.yml out of a project whose own workflow already runs CodeQL on pull_request, as tools/Set-RepositoryBaseline.ps1 counts one, and says so (the template's ADR-0047). When the project's .github/workflows/codeql.yml has no condition that skips the Analyze jobs in a private repository, it names the template's change that adds it, since GitHub Free offers no code scanning there (the template's ADR-0056).
 
     On Windows it stops before it changes anything when the project's template version has a path Git for Windows
     refuses to check out, such as the uses_node file names of v0.69.0 to v0.75.0, because the update starts with
@@ -212,14 +229,30 @@ function Get-PackageLicenseAnswer {
 function Get-LicenseWarning {
     if (Get-ChildItem -LiteralPath $project -File | Where-Object Name -Match '^(LICEN[CS]E|COPYING)(\.\w+)?$') { return }
     $licenseAnswer = "$(Get-Answer 'license')".Trim()
+    # Proprietary reserves every right on purpose, so it isn't warned about (the template's ADR-0054).
+    if ($licenseAnswer -ceq 'Proprietary') { return }
     ''
     if (-not $licenseAnswer) {
-        'No license: the license answer is blank and the repository has no LICENSE or COPYING file, so no one else may use, copy or change its code, and the OpenSSF Best Practices criteria for a license can''t be met. To license it under Apache-2.0, NCode Group''s license, which adds LICENSE.txt and COPYRIGHT.txt, run the command below in the repository; for another SPDX license expression, such as MIT, put it in place of Apache-2.0:'
+        'No license: the license answer is blank and the repository has no LICENSE or COPYING file, so no one else may use, copy or change its code, and the OpenSSF Best Practices criteria for a license can''t be met. To license it under Apache-2.0, NCode Group''s license, which adds LICENSE.txt and COPYRIGHT.txt, run the command below in the repository; for another SPDX license expression, such as MIT, put it in place of Apache-2.0, or put Proprietary there for a repository that reserves every right on purpose, which adds a LICENSE.txt that says so and ends this warning:'
         "  .\.template\Update-Project.ps1 -Data @{ license = 'Apache-2.0' }"
     }
     else {
         "No license file: the license answer is $licenseAnswer, but the repository has no LICENSE or COPYING file, so no one else may use, copy or change its code, and the OpenSSF Best Practices criteria for a license can't be met. Add the text of the $licenseAnswer license as LICENSE.txt at the repository's root."
     }
+}
+
+# A project from before the contributions question takes copier.yml's default, curated for a NuGet library and
+# maintainers otherwise, never open, so an update never opens a repository no one chose to open (the template's
+# ADR-0052, fourth decision). Says which default it recorded and how to choose another; -Data's answer says nothing.
+# $Before is the answer the project had before the update, blank for none.
+function Get-ContributionsNote([string]$Before) {
+    if ("$Before".Trim() -or $Data.ContainsKey('contributions')) { return }
+    $recorded = "$(Get-Answer 'contributions')".Trim()
+    if (-not $recorded) { return }
+    $meaning = @{ curated = 'issues and discussion are welcome, code by invitation'; maintainers = 'no outside contributions'; open = 'outside issues and pull requests are welcome' }[$recorded]
+    ''
+    "Contribution policy: the project had no contributions answer, so the update recorded the default, $recorded ($meaning). The default is never open: tools/Set-RepositoryBaseline.ps1 enforces it on the repository, and opens it only for an answer of open. To choose another policy, run the command below in the repository, then edit the policy's lines in CONTRIBUTING.md, README.md and AGENTS.md, which are the project's (the template's ADR-0052):"
+    "  .\.template\Update-Project.ps1 -Data @{ contributions = '<open|curated|maintainers>' }"
 }
 
 # documentation_achievements asks for the badge in README.md within 48 hours of earning a level, and README.md is
@@ -233,6 +266,65 @@ function Get-BadgeReminder {
     ''
     "README.md doesn't show the OpenSSF Best Practices badge of project $number, which documentation_achievements asks for within 48 hours of earning a level. Add this line near its top (the template's ADR-0025, in docs/decisions/project-template/):"
     "  [![OpenSSF Best Practices]($badge)](https://www.bestpractices.dev/projects/$number)"
+}
+
+# Owner/Name of the GitHub repository $Url names, an https address (with or without credentials), scp-style SSH or
+# ssh://, else nothing: the repository answer a library's README header links its badges to (the template's ADR-0055).
+# tools/adopt/Adoption.psm1 in the template has a deliberate copy, not shared code: this script runs on its own, from an older template's copy. Change both together; tests/Test-UpdateNotes.ps1 runs both copies on the same addresses.
+function Get-GitHubRepository([string]$Url) {
+    if ($Url -cmatch '^(?:https://(?:[^@/]+@)?github\.com/|git@github\.com:|ssh://git@github\.com/)([A-Za-z0-9._-]+)/([A-Za-z0-9._-]+?)(?:\.git)?/?\z') { "$($Matches[1])/$($Matches[2])" }
+}
+
+# The repository answer, Owner/Name, from the origin remote when it is on GitHub, else nothing (Get-GitHubRepository).
+function Get-RepositoryAnswer {
+    Get-GitHubRepository "$(git remote get-url origin 2>$null)"
+}
+
+# Whether the GitHub repository Owner/Name is private, as GitHub's REST API answers it, gh api repos/<Owner/Name> --jq .private, which is true for an internal repository too: Private is $true or $false, or $null when GitHub can't say, with Reason saying why. README.md, CONTRIBUTING.md and docs/replies.md word the maintainers policy by it (the template's ADR-0052).
+# tools/adopt/Adoption.psm1 has a deliberate copy of this function and the next for the template's Adopt-Project.ps1. Change both together; tests/Test-UpdateNotes.ps1 runs both copies through the same cases.
+function Get-RepositoryVisibility([string]$Repository) {
+    if (-not $Repository) { return [pscustomobject]@{ Private = $null; Reason = 'the origin remote names no GitHub repository' } }
+    if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { return [pscustomobject]@{ Private = $null; Reason = 'gh, the GitHub CLI, isn''t installed' } }
+    $code = -1
+    $out = @()
+    $err = @()
+    # Only stdout answers; gh's stderr, such as a notice of a new release, only explains a failure.
+    try {
+        $all = @(gh api "repos/$Repository" --jq .private 2>&1)
+        $code = $LASTEXITCODE
+        $out = @($all | Where-Object { $_ -isnot [Management.Automation.ErrorRecord] } | ForEach-Object { "$_".Trim() } | Where-Object { $_ })
+        $err = @($all | Where-Object { $_ -is [Management.Automation.ErrorRecord] } | ForEach-Object { "$_".Trim() } | Where-Object { $_ })
+    }
+    catch { $err = @("$_") }
+    if (-not $code -and $out.Count -eq 1 -and $out[0] -cin 'true', 'false') { return [pscustomobject]@{ Private = $out[0] -ceq 'true'; Reason = '' } }
+    $said = if ($code -and $err.Count) { $err[0] } elseif ($out.Count) { $out[0] } elseif ($err.Count) { $err[0] } else { 'nothing' }
+    [pscustomobject]@{ Private = $null; Reason = "gh api repos/$Repository --jq .private $(if ($code) { 'failed' } else { 'answered' }): $said" }
+}
+
+# The note for a maintainers repository whose visibility GitHub couldn't give (Get-RepositoryVisibility): the files the run wrote say it is public for transparency.
+function Get-VisibilityNote([string]$Reason, [string[]]$Files) {
+    ''
+    "Visibility: GitHub couldn't say whether this repository is private ($Reason), so the files the run wrote keep the maintainers policy's wording for a public repository, `"public for transparency`": $($Files -join ', '). If the repository is private, change those words to `"private`" in each; they are the project's (the template's ADR-0052)."
+}
+
+# A .NET library's README.md opens with the template's header block and follows its section layout (the template's
+# ADR-0055): the gaps .template/Test-Readme.ps1 names, and how to close them. Nothing when it finds none.
+function Get-ReadmeNote {
+    $check = Join-Path $project '.template/Test-Readme.ps1'
+    if ((Get-Answer 'nuget_package') -ne 'true' -or -not (Test-Path -LiteralPath $check)) { return }
+    # Without GITHUB_ACTIONS, which would prefix each gap with a workflow command: this caller words the output itself.
+    $actions = $env:GITHUB_ACTIONS
+    try {
+        $env:GITHUB_ACTIONS = $null
+        $output = @(& (Get-Process -Id $PID).Path -NoProfile -File $check -Root $project 2>&1 | ForEach-Object { "$_" } | Where-Object { $_ })
+        $code = $LASTEXITCODE
+    }
+    finally { $env:GITHUB_ACTIONS = $actions }
+    if (-not $code) { return }
+    ''
+    "README.md doesn't follow the .NET library layout yet (the template's ADR-0055, in docs/decisions/project-template/):"
+    $output | ForEach-Object { "  $_" }
+    'The template renders the header between its markers on every update, and CI warns about each gap. /plan-template-update plans the step that brings README.md to the layout; ./.template/Test-Readme.ps1 names what is left.'
 }
 
 # tag-release.yml runs ci.yml as a reusable workflow before it tags a release (ADR-0026): without the trigger, no release is tagged.
@@ -264,7 +356,7 @@ function Get-PublisherDispatchNote {
 # A .NET library on GitHub whose AGENTS.md says release: none or tag, or has no release line, publishes nothing as a release's pull request merges, though the template gives it tag+release and the workflows that publish on merge (the template's ADR-0016 and ADR-0137). AGENTS.md is the project's, so the note names the line to change and the update never changes it. Nothing without .github/workflows/tag-release.yml, or while a workflow the nuget_publisher answer names doesn't exist or has no workflow_dispatch trigger, through which tag-release.yml would start it.
 # The template's Adopt-Project.ps1 has a copy; tests/Test-UpdateNotes.ps1 keeps the copies equal.
 function Get-ReleasePolicyNote {
-    if ((Get-Answer 'nuget_package') -ne 'true' -or (Get-Answer 'git_host') -ne 'github' -or -not (Test-Path -LiteralPath .github/workflows/tag-release.yml)) { return }
+    if ((Get-Answer 'nuget_package') -ne 'true' -or -not (Test-Path -LiteralPath .github/workflows/tag-release.yml)) { return }
     $policy = Get-ReleasePolicyAnswer
     if ($policy -notin 'none', 'tag') { return }
     $publishers = @("$(Get-Answer 'nuget_publisher')" -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
@@ -315,11 +407,29 @@ function Get-WorkflowEvents([string]$Text) {
 }
 
 # Whether a workflow's text runs on a release event, or uploads release assets with gh, an upload action or the API
-# on a line that isn't a comment.
+# on a line that isn't a comment. A gh release upload doesn't count when it attaches files to a draft the workflow
+# made and publishes after: the last gh release create or publishing gh release edit command before it is a
+# gh release create with --draft, and a later gh release edit command passes --draft=false. An immutable release is
+# locked only once it is published.
 # A copy of tools/Set-RepositoryBaseline.ps1's; the copies must match.
 function Test-ReleaseAssetWorkflow([string]$Text) {
     $code = $Text -replace '(?m)^\s*#.*$', ''
-    [bool](((Get-WorkflowEvents $Text) -contains 'release') -or ($code -match 'gh\s+release\s+upload|upload-release-asset|uploadReleaseAsset|action-gh-release'))
+    if ((Get-WorkflowEvents $Text) -contains 'release' -or $code -match 'upload-release-asset|uploadReleaseAsset|action-gh-release') { return $true }
+    $command = '^[ \t]*(-[ \t]+)?(run:[ \t]*)?gh[ \t]+release[ \t]+'
+    $publish = $command + 'edit\b.*[ \t]--draft=false([ \t]|$)'
+    $state = 'none'
+    $lines = @($code -split '\r?\n')
+    for ($i = 0; $i -lt $lines.Count; $i++) {
+        if ($lines[$i] -match ($command + 'create\b')) { $state = if ($lines[$i] -match '[ \t]--draft(=true)?([ \t]|$)') { 'draft' } else { 'published' } }
+        elseif ($lines[$i] -match $publish) { $state = 'published' }
+        elseif ($lines[$i] -match 'gh\s+release\s+upload') {
+            if ($state -ne 'draft') { return $true }
+            $published = $false
+            for ($j = $i + 1; $j -lt $lines.Count; $j++) { if ($lines[$j] -match $publish) { $published = $true; break } }
+            if (-not $published) { return $true }
+        }
+    }
+    $false
 }
 
 # SECURITY.md's Verify a Release section says releases are immutable, which the template's
@@ -819,11 +929,26 @@ function Get-AttributionCheckNote([object[]]$Changes) {
     if ($callers) { "These files still call .githooks/commit-msg, which this update removed, so every commit fails until you delete that call: $($callers -join ', ')" }
 }
 
-# What a project does after an update adds .github/workflows/codeql.yml (the template's ADR-0044): GitHub refuses its results while CodeQL's default setup is on.
-function Get-CodeQLWorkflowNote([object[]]$Changes) {
+# What a project does after an update adds .github/workflows/codeql.yml (the template's ADR-0044): GitHub refuses its results while CodeQL's default setup is on, so the setup is turned off before the pull request merges, with the command for $Repository, the origin's Owner/Name, or <owner>/<name>.
+# The template's Adopt-Project.ps1 has a word-for-word copy; tests/Test-UpdateNotes.ps1 keeps the two equal.
+function Get-CodeQLWorkflowNote([object[]]$Changes, [string]$Repository) {
     if (-not ($Changes | Where-Object { $_.Kind -eq 'added' -and $_.File -eq '.github/workflows/codeql.yml' })) { return }
+    $slug = if ($Repository) { $Repository } else { '<owner>/<name>' }
+    $owner, $name = $slug -split '/', 2
     ''
-    'This update adds .github/workflows/codeql.yml, which runs CodeQL on every pull request, a fork''s too, so a fork''s pull request can meet the code-scanning rule (the template''s ADR-0044). GitHub refuses its results while CodeQL''s default setup is on, so its Analyze jobs fail until, once this update merges, you run tools/Set-RepositoryBaseline.ps1 -Repo <name> from the template''s clone, which turns the default setup off. Where the organization''s security configuration sets code scanning, an owner first sets it to ''Enabled with advanced setup allowed''. gh api repos/<owner>/<name>/code-scanning/default-setup --jq .languages lists the languages the default setup analyzes: add any the workflow''s detect step doesn''t pick to it, and give a language that needs a build (Go, Swift, Kotlin) an Analyze job of its own.'
+    'This adds .github/workflows/codeql.yml, which runs CodeQL on every pull request, a fork''s too, so a fork''s pull request can meet the code-scanning rule (the template''s ADR-0044). GitHub refuses its results while CodeQL''s default setup is on, so the pull request that brings it in fails its Analyze jobs until the default setup is off. Before you merge that pull request:'
+    "  1. List the languages the default setup analyzes, gh api repos/$slug/code-scanning/default-setup --jq .languages: add any the workflow's detect step doesn't pick to it, and give a language that needs a build (Go, Swift, Kotlin) an Analyze job of its own."
+    "  2. Turn the default setup off: gh api -X PATCH repos/$slug/code-scanning/default-setup -f state=not-configured. Where the organization's security configuration sets code scanning, an owner first sets it to 'Enabled with advanced setup allowed'."
+    '  3. Re-run the pull request''s failed Analyze jobs.'
+    "Once it merges, run tools/Set-RepositoryBaseline.ps1 -Repo $name -Owner $owner from the template's clone, which adds the code-scanning rule."
+}
+
+# codeql.yml is project-owned, so an update can only name the change that keeps CodeQL out of a private repository (the template's ADR-0056). It looks for the condition that skips the Analyze jobs, an if: line that names needs.languages.outputs.public, so a visibility read that appears only in a comment doesn't count.
+function Get-CodeQLVisibilityNote {
+    if (-not (Test-Path -LiteralPath .github/workflows/codeql.yml -PathType Leaf)) { return }
+    if ((Get-Content -LiteralPath .github/workflows/codeql.yml -Raw) -match '(?m)^\s+if:.*\bneeds\.languages\.outputs\.public\b') { return }
+    ''
+    '.github/workflows/codeql.yml runs in a private repository too, where GitHub Free offers no code scanning, so its Analyze jobs fail on every push (the template''s ADR-0056, in docs/decisions/project-template/). The file is the project''s, so the update leaves it as it is: copy the template''s change to it, the languages job''s step "Read whether the repository is public" and its public output, and if: needs.languages.outputs.public == ''true'' on each Analyze job. A skipped job passes, so the check stays green in a private repository, and CodeQL runs as before in a public one.'
 }
 
 # The *.cs files under the current folder that don't start with the header .editorconfig's file_header_template sets,
@@ -880,6 +1005,24 @@ function Get-NuGetPublisher {
 function Get-NuGetPublisherAnswer {
     if (Test-Path -LiteralPath .github/workflows/publish.yml) { return '' }
     @(Get-NuGetPublisher) -join ', '
+}
+
+# The workflows other than codeql.yml that run CodeQL on pull_request, as .github/workflows/<name>, sorted, by the rules
+# tools/Set-RepositoryBaseline.ps1's Test-CodeQLWorkflow and tools/Get-AdoptionChecklist.ps1's row 2.3 apply: its on:
+# names pull_request and a line that isn't a comment uses github/codeql-action/analyze@. A repository with one has a
+# CodeQL setup of its own, and the template's codeql.yml beside it would analyze each commit a second time under the
+# same categories (the template's ADR-0047).
+# tools/adopt/Adoption.psm1 has a deliberate copy of this function for the template's Adopt-Project.ps1. Change both together; tests/Test-UpdateNotes.ps1 runs both copies through the same cases.
+function Get-CodeQLWorkflow {
+    if (-not (Test-Path -LiteralPath .github/workflows -PathType Container)) { return }
+    $found = @(foreach ($file in Get-ChildItem -LiteralPath .github/workflows -File) {
+            if ($file.Extension -notin '.yml', '.yaml' -or $file.Name -eq 'codeql.yml') { continue }
+            $code = "$(Get-Content -LiteralPath $file.FullName -Raw)" -replace '(?m)^[ \t]*#.*$', ''
+            $analyzes = $code -match '(?m)^[ \t]*(-[ \t]+)?uses:[ \t]*[''"]?github/codeql-action/analyze@'
+            $onPullRequest = $code -match '(?m)^[ \t]*pull_request[ \t]*:' -or $code -match '(?m)^on:[ \t]*\[[^\]\r\n]*\bpull_request\b' -or $code -match '(?m)^on:[ \t]*pull_request[ \t]*\r?$'
+            if ($analyzes -and $onPullRequest) { ".github/workflows/$($file.Name)" }
+        })
+    $found | Sort-Object
 }
 
 function Get-AssemblyVersionFloor {
@@ -1137,6 +1280,8 @@ try {
     # copier.yml's license validator refuses a NuGet library without a license: stop before anything changes, naming the -Data that gives one.
     $nugetAnswer = if ($Data.ContainsKey('nuget_package')) { "$($Data['nuget_package'])" } else { Get-Answer 'nuget_package' }
     $licenseAnswer = if ($Data.ContainsKey('license')) { "$($Data['license'])" } else { Get-Answer 'license' }
+    # The contributions answer before the update: blank for a project from before the question, which takes its default.
+    $contributionsBefore = Get-Answer 'contributions'
     $carriedLicense = Get-PackageLicenseAnswer
     if ($carriedLicense) {
         $Data['license'] = $carriedLicense
@@ -1162,14 +1307,14 @@ try {
     # NCodeGroup/project-template. Get-TemplateUpdate.ps1 reads such a folder the same way, and
     # Set-TemplateSource in the template's tools/adopt/Adoption.psm1 cleans a clone's origin with the same patterns
     # (tests/Test-Adoption.ps1 checks); change them together.
-    $remoteAddress = '^(?:[A-Za-z][A-Za-z0-9+.-]+://|gh:|gl:|[^@/\\\s]+@[^:/\\\s]+:)'
+    $remoteAddress = '^(?:[A-Za-z][A-Za-z0-9+.-]+://|gh:|[^@/\\\s]+@[^:/\\\s]+:)'
     $localSource = $null
     if ($src -and $src -notmatch $remoteAddress -and -not (Test-Path -LiteralPath $src -PathType Container)) {
         $cloneOrigin = if ($TemplateClone) { "$(git -C $TemplateClone config --get remote.origin.url 2>$null)".Trim() }
         # An https origin can carry a user name and token, which the committed answers mustn't.
         $cloneOrigin = $cloneOrigin -replace '^(https?://)[^/@]*@', '$1'
-        # CI and a PC without the SSH key can't read an SSH address, so a GitHub or GitLab one becomes its https address.
-        $cloneOrigin = $cloneOrigin -replace '^(?:git@(github\.com|gitlab\.com):|ssh://git@(github\.com|gitlab\.com)/)', 'https://$1$2/'
+        # CI and a PC without the SSH key can't read an SSH address, so a GitHub one becomes its https address.
+        $cloneOrigin = $cloneOrigin -replace '^(?:git@github\.com:|ssh://git@github\.com/)', 'https://github.com/'
         $localSource = $src
         $src = if ($cloneOrigin -match $remoteAddress) { $cloneOrigin } else { $movedSource }
     }
@@ -1226,8 +1371,27 @@ try {
     # The answers the template's documents and release workflows follow, in $Data so the update and every render take them; -Data wins.
     # nuget_publisher names a library's own NuGet publishing workflows, which keeps publish.yml, release-provenance.yml and raise-baseline.yml out.
     if ((Get-Answer 'nuget_package') -eq 'true' -and -not $Data.ContainsKey('nuget_publisher')) { $Data['nuget_publisher'] = Get-NuGetPublisherAnswer }
+    # The GitHub repository the origin remote names, read once for the README header, the visibility read and the CodeQL note.
+    $originRepository = Get-RepositoryAnswer
+    # A library's README header links its badges to the repository (the template's ADR-0055): take it from the origin remote when the answers and -Data have none.
+    if ((Get-Answer 'nuget_package') -eq 'true' -and -not "$(Get-Answer 'repository')".Trim() -and -not $Data.ContainsKey('repository')) {
+        if ($originRepository) { $Data['repository'] = $originRepository }
+    }
     $releasePolicy = Get-ReleasePolicyAnswer
     if ($releasePolicy -and -not $Data.ContainsKey('release_policy')) { $Data['release_policy'] = $releasePolicy }
+    # README.md, CONTRIBUTING.md and docs/replies.md word the maintainers policy by whether the repository is private (the template's ADR-0052).
+    # Copier writes one only when the project lacks it and never deleted it, and then the private_repository answer comes from GitHub, unless -Data gives it.
+    $visibility = $null
+    $visibilityFiles = @()
+    # The policy the update records: -Data's, the project's, else copier.yml's default; the template's Adopt-Project.ps1 works out the adoption's the same way. Change both together.
+    $policyAnswer = if ($Data.ContainsKey('contributions')) { "$($Data['contributions'])" } elseif ("$contributionsBefore".Trim()) { "$contributionsBefore".Trim() } elseif ($nugetAnswer -eq 'true') { 'curated' } else { 'maintainers' }
+    if ($policyAnswer -eq 'maintainers' -and -not $Data.ContainsKey('private_repository')) {
+        $visibilityFiles = @('README.md', 'CONTRIBUTING.md', 'docs/replies.md' | Where-Object { -not (Test-Path -LiteralPath $_) -and -not (git log --diff-filter=D --format=%h -1 -- $_) })
+        if ($visibilityFiles) {
+            $visibility = Get-RepositoryVisibility $originRepository
+            if ($null -ne $visibility.Private) { $Data['private_repository'] = $visibility.Private }
+        }
+    }
     # A merged file the project rewrote shares few lines with the template's render of it, so the template's changes to it conflict in unrelated places (copier-org/copier#2759): suggest the project_owned_files answer. Only a file the template changed can conflict.
     $rewritten = @()
     $fromRendered = $null
@@ -1289,10 +1453,12 @@ try {
         $recopyData = @(Get-OptInData) + @(Get-LicenseData)
         Invoke-Copier recopy --force --quiet --vcs-ref :current: @recopyData @exclude
         $reset = @(Get-Change)
-        # A template-owned file that the project's version skips only through a name without a /, which Copier matches in every folder,
-        # and that the target version doesn't skip, was never updated, such as docs/decisions/project-template/README.md. Reset it to the
-        # project's version, as the recopy does the other template-owned files; after $reset, so it is listed as refreshed, not as an edit.
-        $stale = @(Get-RenderedFile $TemplateClone $from | Select-Object -Unique | Where-Object { (Test-CopierPattern $_ $skipFrom) -and $_ -notin $projectOwned -and -not (Test-CopierPattern $_ $skipTo) -and $_ -notin $merged -and $_ -notin $ownedFiles -and (Test-Path -LiteralPath $_ -PathType Leaf) })
+        # A file that the project's version skips, which the target version doesn't skip, merge or let the project own, was never updated:
+        # one the project's version listed under _skip_if_exists, such as NCodeGroup.png, or one it skipped only through a name without a /,
+        # which Copier matches in every folder, such as docs/decisions/project-template/README.md. Copier would carry the project's copy over
+        # as a local edit, so reset it to the project's version, as the recopy does the other template-owned files, and the update replaces it;
+        # after $reset, so it is listed as refreshed, not as an edit. Compared by bytes, since a file such as NCodeGroup.png isn't text.
+        $stale = @(Get-RenderedFile $TemplateClone $from | Select-Object -Unique | Where-Object { (Test-CopierPattern $_ $skipFrom) -and -not (Test-CopierPattern $_ $skipTo) -and $_ -notin $merged -and $_ -notin $ownedFiles -and (Test-Path -LiteralPath $_ -PathType Leaf) })
         $refreshed = @()
         if ($stale) {
             if ($null -eq $fromRendered) { $fromRendered = Invoke-TemplateRender $from $renderedFrom }
@@ -1300,7 +1466,7 @@ try {
                 $refreshed = @(foreach ($file in $stale) {
                         $src = Join-Path $renderedFrom $file
                         $dst = Join-Path $project $file
-                        if ((Test-Path -LiteralPath $src -PathType Leaf) -and [IO.File]::ReadAllText($src) -ne [IO.File]::ReadAllText($dst)) { Copy-Item -LiteralPath $src -Destination $dst -Force; $file }
+                        if ((Test-Path -LiteralPath $src -PathType Leaf) -and (Get-FileHash -LiteralPath $src).Hash -ne (Get-FileHash -LiteralPath $dst).Hash) { Copy-Item -LiteralPath $src -Destination $dst -Force; $file }
                     })
             }
             else { Write-Warning "Skipped refreshing $($stale -join ', '): without template $from rendered, the update can't reset them." }
@@ -1341,6 +1507,10 @@ try {
         $publishers = @(if ((Get-Answer 'nuget_package') -eq 'true') { Get-NuGetPublisher })
         $publishLeftOut = $publishers.Count -gt 0 -and -not (Test-Path -LiteralPath .github/workflows/publish.yml) -and '.github/workflows/publish.yml' -notin @($deleted)
         if ($publishLeftOut) { $copierArgs += '--exclude', '/.github/workflows/publish.yml' }
+        # A project whose own workflow already runs CodeQL on pull_request gets no codeql.yml, which would analyze each commit a second time under the same categories (the template's ADR-0047).
+        $codeqlWorkflows = @(Get-CodeQLWorkflow)
+        $codeqlLeftOut = $codeqlWorkflows.Count -gt 0 -and -not (Test-Path -LiteralPath .github/workflows/codeql.yml) -and '.github/workflows/codeql.yml' -notin @($deleted)
+        if ($codeqlLeftOut) { $copierArgs += '--exclude', '/.github/workflows/codeql.yml' }
         # A file the project owns, merged or template-owned, stays as it is; its template change is shown below.
         foreach ($file in $ownedFiles) { $copierArgs += '--exclude', "/$file" }
         $versionFileNew = -not (Test-Path -LiteralPath version.json) -and 'version.json' -notin @($deleted)
@@ -1350,6 +1520,23 @@ try {
         foreach ($file in $keptLines.Keys) {
             $full = Join-Path $project $file
             if (Test-Path -LiteralPath $full) { [IO.File]::WriteAllText($full, [IO.File]::ReadAllText($full).TrimEnd("`r", "`n") + $keptLines[$file]) }
+        }
+
+        # A library's README header between the template's markers is the template's, and every other line of README.md the
+        # project's (the template's ADR-0055): render the block again from the answers. A README.md without the markers is
+        # left as it is, and so is one with only one of them, which Test-Readme.ps1 -Fix also leaves alone; Get-ReadmeNote names
+        # what it lacks.
+        $readmeCheck = Join-Path $project '.template/Test-Readme.ps1'
+        $readmeFile = Join-Path $project 'README.md'
+        if ((Test-Path -LiteralPath $readmeCheck) -and (Test-Path -LiteralPath $readmeFile -PathType Leaf) -and [IO.File]::ReadAllText($readmeFile).Contains('<!-- template:readme-header -->') -and [IO.File]::ReadAllText($readmeFile).Contains('<!-- /template:readme-header -->')) {
+            $actions = $env:GITHUB_ACTIONS
+            try {
+                $env:GITHUB_ACTIONS = $null
+                & (Get-Process -Id $PID).Path -NoProfile -File $readmeCheck -Root $project -Fix | Out-Null
+                $code = $LASTEXITCODE
+            }
+            finally { $env:GITHUB_ACTIONS = $actions }
+            if ($code) { throw "Rendering the header block of README.md again failed: .template/Test-Readme.ps1 -Fix exited with code $code." }
         }
 
         # Put back each action pin the project moved past the new version's (Restore-NewerPin, #495), so the update never downgrades one.
@@ -1405,7 +1592,7 @@ try {
         })
 
     # A success ends with exit 0, not return, which would hand a caller that runs this with & the exit code of the last git command, such as git apply --check's 1 for a hunk the project lacks.
-    if (-not (git status --porcelain)) { "Already up to date: template $to."; Get-ReleasePolicyNote; Get-LicenseWarning; Get-BadgeReminder; Get-ImmutableReleaseNote $false; Get-CodeReviewNote; exit 0 }
+    if (-not (git status --porcelain)) { "Already up to date: template $to."; Get-ReleasePolicyNote; Get-LicenseWarning; Get-BadgeReminder; Get-ReadmeNote; Get-ImmutableReleaseNote $false; Get-CodeReviewNote; Get-CodeQLVisibilityNote; exit 0 }
     "Template $from -> ${to}:"
     $changes | Sort-Object Kind, File | ForEach-Object { '  {0,-9} {1}' -f $_.Kind, $_.File }
     # A file the update leaves as the project had it lost nothing, such as a local edit the new version also makes or a deleted file it also deletes: list only the files that differ from the commit the update started from.
@@ -1506,6 +1693,11 @@ try {
         ''
         "Both .github/workflows/publish.yml and $($publishers -join ', ') push NuGet packages, so a published release runs both. Keep one: delete publish.yml, or move the publishing into it and delete the others."
     }
+    # A project whose own workflow runs CodeQL (Get-CodeQLWorkflow).
+    if ($codeqlLeftOut) {
+        ''
+        "Left out .github/workflows/codeql.yml: $($codeqlWorkflows -join ', ') already run CodeQL on pull requests, and two CodeQL workflows would analyze each commit twice under the same categories. To run CodeQL through the template's codeql.yml instead, which analyzes every pull request, a fork's too (the template's ADR-0044, in docs/decisions/project-template/), delete $($codeqlWorkflows -join ', ') and run the update again."
+    }
     # A library's publish.yml without the trigger tag-release.yml starts it with: a release that workflow publishes would ship no packages.
     if ((Test-Path -LiteralPath .github/workflows/tag-release.yml) -and (Test-Path -LiteralPath .github/workflows/publish.yml) -and @(Get-WorkflowEvents (Get-Content -LiteralPath .github/workflows/publish.yml -Raw)) -notcontains 'workflow_dispatch') {
         ''
@@ -1515,6 +1707,7 @@ try {
     Get-PublisherDispatchNote
     Get-CiCallNote
     Get-CiPermissionNote
+    Get-CodeQLVisibilityNote
     $offered = [bool]@($shown | Where-Object { $_.File -eq 'SECURITY.md' } | ForEach-Object Lines | Where-Object { $_ -match '^\s*\+Releases are immutable' }).Count
     Get-ImmutableReleaseNote $offered
     Get-CodeReviewNote
@@ -1567,16 +1760,6 @@ try {
             ''
             '.github/workflows/publish.yml packs without -p:PublicRelease=true. Nerdbank.GitVersioning takes each package''s version from version.json and ignores -p:Version, and without PublicRelease it adds a -g<commit> suffix, so the check that every package has the tag''s version stops each release before it publishes. Add -p:PublicRelease=true to its dotnet test and dotnet pack commands, as the publish.yml the project template gives a .NET library on GitHub does (the template''s ADR-0138, in docs/decisions/project-template/).'
         }
-        $gitlabCi = if (Test-Path -LiteralPath .gitlab-ci.yml) { Get-Content -LiteralPath .gitlab-ci.yml -Raw } else { '' }
-        if ($gitlabCi -match 'dotnet\s+pack\b|nuget(?:\.exe)?\s+push\b') {
-            $missing = @()
-            if ($gitlabCi -notmatch 'PublicRelease=true') { $missing += '-p:PublicRelease=true' }
-            if ($gitlabCi -notmatch '(?m)GIT_DEPTH:[ \t]*["'']?0["'']?[ \t]*(?:#.*)?\r?$') { $missing += 'GIT_DEPTH: "0"' }
-            if ($missing.Count) {
-                ''
-                ".gitlab-ci.yml packs or pushes packages without $($missing -join ' and '). Nerdbank.GitVersioning takes each package's version from version.json and ignores -p:Version, adds a -g<commit> suffix without PublicRelease, and fails on a shallow clone, which GitLab CI makes unless GIT_DEPTH is `"0`". Add -p:PublicRelease=true to its dotnet pack command and set GIT_DEPTH: `"0`" in its variables, as the publish.yml the project template gives a .NET library on GitHub does (the template's ADR-0138, in docs/decisions/project-template/)."
-            }
-        }
         Get-GitVersioningWorkflowNote
         $gitVersioning = @(Get-GitVersioningReference)
         if ($gitVersioning.Count -gt 0) {
@@ -1586,9 +1769,12 @@ try {
     }
 
     Get-AttributionCheckNote $changes
-    Get-CodeQLWorkflowNote $changes
+    Get-CodeQLWorkflowNote $changes $originRepository
+    Get-ContributionsNote $contributionsBefore
+    if ($visibility -and $null -eq $visibility.Private) { $written = @($visibilityFiles | Where-Object { Test-Path -LiteralPath $_ }); if ($written) { Get-VisibilityNote $visibility.Reason $written } }
     Get-LicenseWarning
     Get-BadgeReminder
+    Get-ReadmeNote
 
     # Version tags the changelog has no section for, such as releases from before it started (Get-ChangelogBackfill).
     $backfill = Get-ChangelogBackfill

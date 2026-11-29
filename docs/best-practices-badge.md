@@ -46,9 +46,9 @@ The site shows the passing level, earned on 2026-11-25.
   `contributors_unassociated`, `require_2FA` (the organization doesn't require two-factor authentication) and
   `security_review`, which need people; `copyright_per_file` and `license_per_file`, because the scripts the template
   owns, under `.template/`, `.claude/hooks/` and five under `build/`, carry no copyright or license header;
-  `small_tasks`, while no open issue carries the `good first issue` label; and `hardened_site`, because the
-  documentation site, served by GitHub Pages, sends no `strict-transport-security`, `content-security-policy` or
-  `x-content-type-options` header.
+  `small_tasks`, because the `contributions` answer is `curated`, not `open`, so the project offers no small tasks to
+  new contributors; and `hardened_site`, because the documentation site, served by GitHub Pages, sends no
+  `strict-transport-security`, `content-security-policy` or `x-content-type-options` header.
 
 ## Needs a Person
 
@@ -61,8 +61,8 @@ The site shows the passing level, earned on 2026-11-25.
   secure methods only, which only an owner can set and confirm. The organization doesn't require it today.
 - `security_review` (gold MUST): a security review in the last five years, recorded in
   [assurance-case.md](assurance-case.md#security-reviews).
-- `dco` (silver SHOULD): unmet. The project doesn't ask for `Signed-off-by`
-  ([ADR-0023](decisions/project-template/0023-a-project-ships-the-documents-the-best-practices-silver-level-asks-for.md)).
+- `dco` (silver SHOULD): unmet by choice. The project asks for `Signed-off-by` only once its `contributions` answer is
+  `open` ([ADR-0053](decisions/project-template/0053-an-open-repository-asks-outside-contributors-to-sign-off-their-commits.md)).
 
 ## Also Supported
 
