@@ -13,6 +13,8 @@ offers. Every document in `docs/` has a line here.
   with the answer to expect, its evidence and the prompt that registers the project; the template owns it.
 - [decisions/](decisions/README.md): architecture decision records, one short file per decision, with the project
   template's own decisions in [decisions/project-template/](decisions/project-template/README.md).
+- [replies.md](replies.md): the standard replies to people outside the project, for declining an issue, closing a pull
+  request and answering a claim, which the maintainers post word for word.
 - [site/](site/index.mdx): the content of the documentation site, its pages as `.mdx` files, its components and data in
   `_components/`, and its settings in `site.config.json`. The shared toolchain in
   [NCodeGroup/docs](https://github.com/NCodeGroup/docs) builds it
