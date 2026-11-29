@@ -2,8 +2,9 @@
 
 The replies the maintainers of NCode.Disposables post to people outside the project, so each of them hears the same
 thing. Post a reply word for word: fill in only the part in angle brackets, such as `<reason>`. A reply changes here,
-in a pull request, never in the comment that posts it. A workflow that posts a reply reads the text in the one fenced
-block under its heading, so keep each heading and its single block.
+in a pull request, never in the comment that posts it. Keep each heading and its one fenced block, the reply's text: a
+repository whose `contributions` answer is `open` can run the template's `claim-replies` workflow, which reads a block
+that way, and this `curated` one runs no workflow that reads this file.
 
 They follow the contribution policy [CONTRIBUTING.md](../CONTRIBUTING.md) states for this repository: `curated`.
 
