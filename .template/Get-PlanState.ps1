@@ -28,6 +28,7 @@
     max-review-rounds is the number of rounds of pull request feedback after which /run-issues and /run-feedback ask
     the review bot for no further review, while still fixing and answering its findings, 3 by default; a value that isn't a whole number from 1 to 999 reads as 3.
     board is the GitHub Project whose Status the commands move a story on, written <owner>/<number>, such as NCodeGroup/7, or none, the default; any other value prints as invalid.
+    planning is the organization's private planning repository, written <owner/repo>, such as NCodeGroup/planning, whose epics /decompose-issue splits into stories filed here, or none, the default; a value that isn't a plain owner/repo, an owner of ASCII letters, digits and - that doesn't start with -, of at most 39 characters, a /, and a repository of ASCII letters, digits, ., _ and - that starts with neither - nor ., prints as invalid.
     renumber is the version the plan moves to when another plan has landed its Release: version, or a later one, first: the newest version tag on origin (the clone's tags when origin's can't be read) or newest release heading of the changelog, ## [<version>] - <date> or ## <version>, on origin's default branch, raised as the plan's version was raised (patch, else minor, else major). It is - when that version is older, release is none, or the plan has landed. next is ship-plan rather than wait while a pull request is open and renumber isn't -, so /ship-plan renumbers the plan.
     tag is present when origin has the plan's Release: version tag, local when only this clone has it, such as one a failed push left, absent when neither has it, and unknown when git ls-remote can't read origin's tags. Without an origin remote, it reads the clone's tags: present or absent. It is - for a plan without a Release: line, which a plan that changes nothing a release ships doesn't have; next then sends it to finish-plan once it has landed, without a tag.
     conflicts names the files that conflict when origin's default branch merges into HEAD, joined by ", ", from git merge-tree --write-tree, which changes neither the index nor the working tree; none when the merge is clean, unknown when Git can't say, such as Git older than 2.38, and - on the default branch or once the plan has landed. next is ship-plan rather than wait while a pull request is open and conflicts names files, so /ship-plan adds a step that merges the default branch in.
@@ -380,7 +381,7 @@ try {
 
     # Landing policy from AGENTS.md
     # Each key the workflow reads, with its default, in the order the landing line prints them.
-    $policy = [ordered]@{ integrate = 'pull-request'; release = 'none'; changelog = 'CHANGELOG.md'; 'pre-release' = 'tracked'; draft = 'no'; 'follow-ups' = 'issues'; 'follow-up-label' = 'follow-up'; gate = 'none'; protect = 'none'; 'pr-format' = 'none'; 'review-bots' = 'ncode-review'; 'max-review-rounds' = '3'; board = 'none'; prelude = 'none' }
+    $policy = [ordered]@{ integrate = 'pull-request'; release = 'none'; changelog = 'CHANGELOG.md'; 'pre-release' = 'tracked'; draft = 'no'; 'follow-ups' = 'issues'; 'follow-up-label' = 'follow-up'; gate = 'none'; protect = 'none'; 'pr-format' = 'none'; 'review-bots' = 'ncode-review'; 'max-review-rounds' = '3'; board = 'none'; planning = 'none'; prelude = 'none' }
     $spacedKeys = @('follow-up-label', 'gate', 'pr-format', 'review-bots', 'prelude')   # keys whose value keeps its spaces
     $agents = Join-Path $folder 'AGENTS.md'
     if (Test-Path -LiteralPath $agents) {
@@ -400,6 +401,7 @@ try {
     $policy['review-bots'] = if ($bots.Count) { $bots -join ',' } else { 'none' }
     if ($policy['max-review-rounds'] -notmatch '^[1-9]\d{0,2}\z') { $policy['max-review-rounds'] = '3' }
     if ($policy['board'] -ne 'none' -and $policy['board'] -cnotmatch '^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[1-9][0-9]{0,9}\z') { $policy['board'] = 'invalid' }
+    if ($policy['planning'] -ne 'none' -and $policy['planning'] -cnotmatch '^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_][A-Za-z0-9._-]{0,99}\z') { $policy['planning'] = 'invalid' }
     $integrate = $policy['integrate']; $releasePolicy = $policy['release']
     $landing = @(foreach ($key in $policy.Keys) { if ($policy[$key] -match '\s') { "$key=`"$($policy[$key])`"" } else { "$key=$($policy[$key])" } }) -join ' '
 

@@ -24,8 +24,9 @@
     nothing when there is none.
 
     It talks to GitHub through gh, which needs GH_TOKEN (the workflow passes GITHUB_TOKEN, with issues: write) and
-    reads the repository from GH_REPO or the clone's remote. Reading the template needs no token for a public
-    template.
+    reads the repository from GH_REPO or the clone's remote. A new issue gets the type Task; when GitHub refuses the
+    type, as a repository without issue types does, it warns with gh's message and goes on. Reading the template needs
+    no token for a public template.
 
     This file comes from the project template. Template updates replace it, so a local edit is lost.
 
@@ -107,14 +108,13 @@ if (-not $current) { throw "Can't read the project's template version from .temp
 
 $src = Get-Answer $answersFile '_src_path'
 if (-not $src) { throw '.copier-answers.yml has no _src_path, the address of the template.' }
-# Copier's shorthands, and the template's old address, which GitHub only redirects. Update-Project.ps1 moves a project
+# Copier's gh: shorthand, and the template's old address, which GitHub only redirects. Update-Project.ps1 moves a project
 # off the same old address; change both together.
 if ($src -match '^gh:(.+)\z') { $src = "https://github.com/$($Matches[1])" }
-elseif ($src -match '^gl:(.+)\z') { $src = "https://gitlab.com/$($Matches[1])" }
 if ($src -match '^https://github\.com/polewskm/project-template(?:\.git)?/?\z') { $src = 'https://github.com/NCodeGroup/project-template.git' }
 # A project created from a local clone of the template names that folder, which no other PC has: read the
 # template at its address. Update-Project.ps1 moves the project to it; change both together.
-if ($src -notmatch '^(?:[A-Za-z][A-Za-z0-9+.-]+://|gh:|gl:|[^@/\\\s]+@[^:/\\\s]+:)' -and -not (Test-Path -LiteralPath $src -PathType Container)) {
+if ($src -notmatch '^(?:[A-Za-z][A-Za-z0-9+.-]+://|gh:|[^@/\\\s]+@[^:/\\\s]+:)' -and -not (Test-Path -LiteralPath $src -PathType Container)) {
     "_src_path in .copier-answers.yml names $src, a folder that isn't here, so the template is read at https://github.com/NCodeGroup/project-template.git. The next .\.template\Update-Project.ps1 run moves the project to that address."
     $src = 'https://github.com/NCodeGroup/project-template.git'
 }
@@ -205,8 +205,16 @@ try {
     if ($label -notin $labels) {
         Invoke-Gh label create $label --description 'A newer version of the project template is out' --color 1D76DB | Out-Null
     }
-    $url = Invoke-Gh issue create --title $title --label $label --body-file $bodyFile
-    "Opened $(@($url)[-1]): $title."
+    $url = @(Invoke-Gh issue create --title $title --label $label --body-file $bodyFile)[-1]
+    "Opened ${url}: $title."
+    # The type the organization's forms give a chore (the template's ADR-0042 and ADR-0049). A repository without issue
+    # types, or a token that can't set one, refuses it: the issue is filed, so say so and go on.
+    $number = $url.Split('/')[-1]
+    $typeOutput = (@(& gh api -X PATCH "repos/{owner}/{repo}/issues/$number" -f type=Task 2>&1 | ForEach-Object { "$_".Trim() }) -join ' ').Trim()
+    if ($LASTEXITCODE) {
+        Write-Warning "Couldn't give #$number the type Task (gh api exited with code ${LASTEXITCODE}: $typeOutput); it is filed without a type."
+        $global:LASTEXITCODE = 0
+    }
 }
 finally {
     try { [Console]::OutputEncoding = $outputEncoding } catch { Write-Verbose "Couldn't restore the console's output encoding: $_" }

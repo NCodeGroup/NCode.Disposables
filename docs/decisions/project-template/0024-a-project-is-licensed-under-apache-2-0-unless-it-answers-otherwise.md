@@ -1,6 +1,6 @@
 # 0024. A project is licensed under Apache-2.0 unless it answers otherwise
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 0054)
 - **Date:** 2026-11-15
 
 ## Context

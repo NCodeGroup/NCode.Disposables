@@ -140,7 +140,7 @@ The [silver criteria](https://www.bestpractices.dev/en/criteria/1), 55 in all.
 | --- | --- | --- | --- | --- |
 | `achieve_passing` | MUST | no | no | **Check**: the site sets it once the passing level is earned. |
 | `contribution_requirements` | MUST | no | yes | **Met**: [CONTRIBUTING.md](../CONTRIBUTING.md) says what a change must do and when a pull request is acceptable, and that [AGENTS.md](../AGENTS.md) is the index of the conventions, with `.editorconfig`. |
-| `dco` | SHOULD | no | yes | **Unmet**: the template asks for no `Signed-off-by` line ([ADR-0023](decisions/project-template/0023-a-project-ships-the-documents-the-best-practices-silver-level-asks-for.md)). |
+| `dco` | SHOULD | no | yes | **Unmet** by choice: the template asks for a `Signed-off-by` line only where the `contributions` answer is `open`, and here it is `curated` ([ADR-0053](decisions/project-template/0053-an-open-repository-asks-outside-contributors-to-sign-off-their-commits.md)). |
 | `governance` | MUST | no | yes | **Met**: [GOVERNANCE.md](../GOVERNANCE.md). |
 | `code_of_conduct` | MUST | no | yes | **Met**: [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), the Contributor Covenant 2.1. |
 | `roles_responsibilities` | MUST | no | yes | **Check**: [GOVERNANCE.md](../GOVERNANCE.md), Roles; Met once its Who column names the maintainers; it ships as 'The repository's owners', so leave it `?` until the project fills the names in. |
@@ -238,7 +238,7 @@ The [gold criteria](https://www.bestpractices.dev/en/criteria/2), 23 in all.
 | Criterion | Req | N/A | URL | Answer and evidence |
 | --- | --- | --- | --- | --- |
 | `repo_distributed` | MUST | no | no | **Met**: Git; autofill. |
-| `small_tasks` | MUST | no | yes | **Check**: Met while open issues carry the `good first issue` label that [CONTRIBUTING.md](../CONTRIBUTING.md) names. When no open issue carries the label (a healthy project may have none), file one real small task with it, or answer Unmet; never Met without one. |
+| `small_tasks` | MUST | no | yes | **Unmet**: the project takes no outside code yet, as its `contributions` answer, `curated`, and [README.md](../README.md) say, so it offers no small tasks for new contributors and uses no `good first issue` label ([ADR-0052](decisions/project-template/0052-each-repository-states-its-contribution-policy-and-the-baseline-enforces-it.md), [ADR-0058](decisions/project-template/0058-a-projects-contribution-policy-is-cited-from-its-readme.md)). It is Met once the answer is `open` and open issues carry that label. |
 | `require_2FA` | MUST | no | no | **Person**: the GitHub organization requires two-factor authentication; only an owner can set and confirm it. Autofill's answer ('GitHub requires 2FA as of March 2023') is not evidence of the organization's own setting: an owner confirms it, and it stays Unmet until then. |
 | `secure_2FA` | SHOULD | no | no | **Person**: the organization allows only secure two-factor methods. Autofill's answer ('GitHub requires 2FA as of March 2023') is not evidence of the organization's own setting: an owner confirms it, and it stays Unmet until then. |
 
@@ -279,9 +279,10 @@ level to expect is known up front:
 - `access_continuity` (silver MUST): a second owner of the GitHub organization and of the nuget.org packages, as [GOVERNANCE.md](../GOVERNANCE.md#continuity) says. With one maintainer, silver stops below 100% here, whatever else is met.
 - `bus_factor` (silver SHOULD, gold MUST) and `two_person_review` (gold MUST): a second maintainer; NCode Review's approval is a bot's, not a person's.
 - `contributors_unassociated` (gold MUST): two significant contributors from different organizations.
+- `small_tasks` (gold MUST): unmet while the `contributions` answer isn't `open`: the project takes no outside code yet, so it offers no small tasks to new contributors.
 - `require_2FA` (gold MUST) and `secure_2FA` (gold SHOULD): the GitHub organization requires two-factor authentication, with secure methods only; only an owner can confirm it. Autofill's answer ('GitHub requires 2FA as of March 2023') is not evidence of the organization's own setting: an owner confirms it, and it stays Unmet until then.
 - `security_review` (gold MUST): a security review in the last five years, recorded in [assurance-case.md](assurance-case.md#security-reviews).
-- `dco` (silver SHOULD): unmet by choice: the template asks for no `Signed-off-by` line.
+- `dco` (silver SHOULD): unmet by choice: the template asks for a `Signed-off-by` line only where the `contributions` answer is `open`.
 
 The Gap rows are the rest: each stays Unmet until the project, or a later template version, closes it.
 
@@ -326,7 +327,7 @@ RULES
 - Answer Met only when the repository, its Security tab, its releases or its issues show it. Put the evidence in the justification as a link, https://github.com/OWNER/REPO/blob/main/<path>#L<line> where you know the line. If you can't verify a criterion, leave it "?" and list it. Never guess.
 - Use N/A only where the form offers it and the criterion's own N/A condition is true.
 - Answer Unmet for each criterion the map marks Gap, with the map's reason.
-- Only a person can meet these, so mark them Unmet unless I say otherwise: access_continuity, bus_factor, contributors_unassociated, two_person_review, dco (unless the repository requires Signed-off-by), security_review, and require_2FA and secure_2FA (unless I confirm the organization's settings).
+- Only a person can meet these, so mark them Unmet unless I say otherwise: access_continuity, bus_factor, contributors_unassociated, two_person_review, dco, security_review, and require_2FA and secure_2FA (unless I confirm the organization's settings).
 - Ask me once to confirm the organization's two-factor setting. Autofill's saved `require_2FA` Met ('GitHub requires 2FA as of March 2023') is not evidence of it: set Unmet unless I confirm.
 - Read the criterion map with `get_page_text` on the blob page; the browser JavaScript tool can't read raw.githubusercontent.com.
 - Before saving each level, show me a table of criterion, answer and evidence, grouped into: from ANSWERS, from the map that you verified, and left open, and the SUGGESTED criteria still left '?': they keep the level below 100% although they aren't MUST. List the MUST criteria that keep that level from being earned. Save only after I say "go". Never claim a level: report what the site shows.

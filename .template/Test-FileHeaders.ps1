@@ -10,7 +10,9 @@
     license from .copier-answers.yml. Every tracked source file outside .template/, .claude/, .github/, .githooks/,
     .vscode/ and any node_modules/ or vendor/ folder, which hold other authors' code, must hold a
     "Copyright <author_name>" comment line and, when license isn't blank, a "SPDX-License-Identifier: <license>"
-    comment line within its first 10 lines. The comment follows the file's extension: "#" for scripts, "//" for the C
+    comment line within its first 10 lines. A Proprietary license, which no SPDX identifier names, is
+    "LicenseRef-<author_name>-Proprietary", the author's letters, digits and dots kept and each run of anything else
+    made one "-" (the template's ADR-0054). The comment follows the file's extension: "#" for scripts, "//" for the C
     family and JavaScript, "/* ... */" on each line for .css, .scss and .less, and "//" inside the frontmatter for
     .astro, whose lines must sit between its leading "---" lines so nothing reaches the built page. Files of other
     kinds, and names ending in .min.js, aren't checked. Nor does it check the six build scripts the template owns
@@ -56,6 +58,12 @@ $license = Get-Answer 'license'
 if (-not $author) {
     'No author_name answer, so there is no header to check.'
     exit 0
+}
+
+# A Proprietary license has no SPDX identifier: it is LicenseRef-<author>-Proprietary, as copier.yml's license_id says.
+if ($license -ceq 'Proprietary') {
+    $slug = ($author -creplace '[^A-Za-z0-9.]+', '-').Trim('-')
+    $license = if ($slug) { "LicenseRef-$slug-Proprietary" } else { 'LicenseRef-Proprietary' }
 }
 
 $copyrightLine = "Copyright $([char]0x00A9) $author"
