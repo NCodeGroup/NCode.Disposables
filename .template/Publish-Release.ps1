@@ -281,8 +281,7 @@ if ($tags -ccontains $version) {
             if ($LASTEXITCODE) { Write-Warning "Couldn't delete the local tag $version; delete it with git tag -d $version." }
             # Another run, or /ship-plan, may have pushed the same tag a moment ago; the release below still needs it.
             if (-not ((Get-RemoteTag $Remote) -ccontains $version)) {
-                # GitHub refuses the workflow's token a new tag whose workflow files differ from the default branch's,
-                # as after a later merge changes one (#653): a re-run can't fix that, so say how to finish the release.
+                # GitHub refuses the workflow's token a new tag whose workflow files differ from the default branch's, as after a later merge changes one (#653): a re-run can't fix that, so say how to finish the release.
                 if ($pushText -match 'refusing to allow a GitHub App to create or update workflow') {
                     $file = if ($pushText -match 'create or update workflow `(?<file>[^`]+)`') { $Matches.file } else { 'a workflow file' }
                     throw "GitHub refused the tag $version for ${sha}: the default branch has moved on to a commit that changes $file, and this workflow's token can't push a tag whose workflow files differ from the default branch's, since a workflow's token can't hold the workflows permission. A re-run fails the same way. Nothing is tagged or published. To finish the release, run these from a clone whose credentials may change workflow files: git fetch $Remote; git tag -a $version -m $version $sha; git push $Remote refs/tags/$version.$(if ($Sign) { ' That tag is unsigned, though this run would have signed it.' }) Then choose Re-run failed jobs on this run, which finds the tag and does the rest, such as publishing the GitHub release. Or run /ship-plan, which tags and publishes what this run didn't. GitHub said: $pushText"

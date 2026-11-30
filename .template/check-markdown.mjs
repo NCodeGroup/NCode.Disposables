@@ -4,7 +4,9 @@
 // .github/workflows/ci.yml runs it, and the merge gate requires that job (the template's ADR-0064). It runs on the
 // runner's own Node.js, in any project's stack, with built-ins only.
 // Usage: node .template/check-markdown.mjs [<file>...]
-// With no file it checks every *.md file `git ls-files --cached --others --exclude-standard` lists.
+// With no file it checks every *.md file `git ls-files --cached --others --exclude-standard` lists outside a vendor/
+// folder, whose copies of other repositories' files keep their source's links, as .template/Test-FileHeaders.ps1
+// skips them. A file named on the command line is checked as given.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -14,6 +16,7 @@ import { pathToFileURL } from 'node:url';
 const HEADING = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/;
 const FENCE = /^\s{0,3}(`{3,}|~{3,})(.*)$/;
 const INLINE_CODE = /`[^`]*`/g;
+const VENDORED = /(^|\/)vendor\//i;
 
 // Returns a function that takes a text's lines in order and returns true for each line that opens, is inside or closes
 // a fenced code block. A block closes only on a bare run of its opening character at least as long, and an unclosed
@@ -109,16 +112,17 @@ export function checkLinks(files) {
   return problems;
 }
 
-// The Markdown files Git tracks or would add, leaving out ignored ones and tracked files deleted in the working tree.
+// The Markdown files Git tracks or would add, leaving out ignored ones, tracked files deleted in the working tree and
+// those under a vendor/ folder.
 export function markdownFiles() {
   const output = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', '*.md'], {
     encoding: 'utf8',
   });
-  return [...new Set(output.split('\0').filter((name) => name !== ''))].filter((name) => existsSync(name));
+  const names = output.split('\0').filter((name) => name !== '' && !VENDORED.test(name));
+  return [...new Set(names)].filter((name) => existsSync(name));
 }
 
-/** Checks argv's files, or the Markdown files Git lists, and returns the exit code: 0 for no problem, 1 for a broken
- * link, 2 when git fails. */
+/** Checks argv's files, or the Markdown files Git lists, and returns the exit code: 0 for no problem, 1 for a broken link, 2 when git fails. */
 export function main(argv, log = console.log) {
   let files = argv;
   if (files.length === 0) {

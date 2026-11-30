@@ -257,8 +257,7 @@ function Read-Doc([string]$Path) {
     [pscustomobject]@{ Path = $Path; Text = $text; Lines = $lines; FinalNewline = $finalNewline; Newline = $(if ($text.Contains("`r`n")) { "`r`n" } else { "`n" }) }
 }
 
-# Writes lines back to a file read with Read-Doc, keeping its line endings and final newline, and only when they
-# changed.
+# Writes lines back to a file read with Read-Doc, keeping its line endings and final newline, and only when they changed.
 function Write-Doc([pscustomobject]$Doc, [string[]]$Lines, [switch]$FinalNewline) {
     $out = ($Lines -join $Doc.Newline) + $(if ($Doc.FinalNewline -or $FinalNewline) { $Doc.Newline } else { '' })
     if ($out -cne $Doc.Text) { [IO.File]::WriteAllText($Doc.Path, $out, [Text.UTF8Encoding]::new($false)) }
