@@ -26,10 +26,12 @@ Everyone with write access submits only work they have the right to submit under
 
 ## Releases
 
-Versions follow Semantic Versioning. Releases are tagged when `AGENTS.md`'s Landing section sets `release: tag`, and published too with
-`tag+release`, as
+Versions follow Semantic Versioning. Releases are tagged when `AGENTS.md`'s Landing section sets `release: tag`, and
+published too with `tag+release`, as
 [ADR-0016](docs/decisions/project-template/0016-releases-are-tagged-and-published-when-their-pull-request-merges.md)
-records. `.github/workflows/publish.yml` publishes the packages to nuget.org through trusted publishing from a release tag whose commit the default branch holds, through the `nuget` environment, which takes release tags only and waits for no approval. [SECURITY.md](SECURITY.md) says how to verify a package.
+records. `.github/workflows/publish.yml` publishes the packages to nuget.org through trusted publishing from a release
+tag whose commit the default branch holds, through the `nuget` environment, which takes release tags only and waits for
+no approval. [SECURITY.md](SECURITY.md) says how to verify a package.
 
 ## Continuity
 
