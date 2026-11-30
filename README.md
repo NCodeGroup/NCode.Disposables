@@ -597,13 +597,18 @@ Every class runs its cleanup at most once, even when several threads dispose it 
 
 ## Project
 
-- [Documentation site](https://disposables.ncode.io/): the quick start, the guides, the concepts, the behavior reference and the API map.
-- [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
+<!-- template:readme-project -->
+- [Documentation site](https://disposables.ncode.io/): the guides and the API reference.
 - [Issues](https://github.com/NCodeGroup/NCode.Disposables/issues): report a bug or ask for a feature.
-- [SECURITY.md](SECURITY.md): report a vulnerability privately, never in a public issue, and verify a package's provenance.
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to set up, build, test and propose a change.
+- [SECURITY.md](SECURITY.md): how to report a vulnerability privately.
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [GOVERNANCE.md](GOVERNANCE.md) and [ROADMAP.md](ROADMAP.md): how we work together, who decides, and where the project is going.
 - [docs/architecture.md](docs/architecture.md) and [docs/assurance-case.md](docs/assurance-case.md): how the project is built, and why it meets its security requirements.
 - [docs/decisions/](docs/decisions/README.md): the decisions behind the design, the project's and the template's.
 - [docs/replies.md](docs/replies.md): the replies the maintainers post to people outside the project.
+- `CHANGELOG.md`: in the Keep a Changelog format, what the product does until its first stable release, and what changed in each release from then on. The first plan creates it.
+- [LICENSE.txt](LICENSE.txt): the license.
+<!-- /template:readme-project -->
+
+- [SECURITY.md](SECURITY.md#verify-a-package): how to verify a package's provenance.
 - [CHANGELOG.md](CHANGELOG.md): what changed in each release, from 1.0.0 on.
-- [LICENSE.txt](LICENSE.txt): Apache License 2.0, copyright NCode Group.
