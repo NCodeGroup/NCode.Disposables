@@ -9,11 +9,11 @@
     A repository whose AGENTS.md Landing section says merge: auto can land through auto-merge only while its merge gate
     (the template's ADR-0064) is complete. This script reads the gate and prints one line per part, as
     "merge gate: <part>: <state>", with " (<detail>)" when there is one. The parts, in order: pull requests required,
-    force pushes refused, deletion refused, stale approvals dismissed on push, every conversation resolved, one approval,
-    of the last push, no bypass actor, merge queue, required checks on an up-to-date branch, one required check per job
-    the template renders and for the check the e2e_check answer names, code scanning by CodeQL, the review bot's
-    approver, secret scanning, secret scanning push protection and allow auto-merge. Each part is present, missing,
-    not readable (the token can't see it) or not required (a private repository runs no CodeQL).
+    force pushes refused, deletion refused, stale approvals dismissed on push, every conversation resolved, one
+    approval, of the last push, no bypass actor, merge queue, required checks on an up-to-date branch, one required
+    check per job the template renders and for the check the e2e_check answer names, code scanning by CodeQL, the
+    review bot's approver, secret scanning, secret scanning push protection and allow auto-merge. Each part is present,
+    missing, not readable (the token can't see it) or not required (a private repository runs no CodeQL).
 
     The last line is the summary: "merge gate: complete", "merge gate: incomplete (<n> missing: <parts>[; <m> not
     readable: <parts>])", "merge gate: unreadable (<why>)", "merge gate: unenforceable (<why>)" for a repository whose
