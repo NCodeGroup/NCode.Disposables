@@ -7,9 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [9.1.0] - 2026-11-30
+
 ### Added
 
 - Property tests, with FsCheck and a fixed seed, check for any input that a collection disposes each item once in reverse order and throws what its items threw, that `Create` runs its action once and `CreateRepeatable` on every dispose, that a serial holder disposes each replaced resource once, and that a shared value is released once after its last lease.
+- A dev container, `.devcontainer/devcontainer.json` and `.devcontainer/Dockerfile`, installs PowerShell 7 and the .NET SDK and runtimes in a GitHub Codespace or VS Code's Dev Containers, as `CONTRIBUTING.md` says. ([project-template ADR-0062](docs/decisions/project-template/0062-a-projects-dev-container-is-set-up-as-copilots-runner-is.md))
+- CI's `Markdown checks` job fails on a relative link or heading anchor in a tracked Markdown file that points nowhere, and `.github/workflows/dependency-review.yml` fails a pull request that adds a dependency with a known vulnerability of moderate severity or above. ([project-template ADR-0064](docs/decisions/project-template/0064-the-merge-gate-keeps-defects-off-the-default-branch-and-is-held-to-that-all-the-time.md))
 
 ### Changed
 
@@ -18,8 +22,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CodeQL runs through `.github/workflows/codeql.yml`, which analyzes every pull request, one from a fork included, instead of through GitHub's default setup, which skips pull requests from forks. ([ADR-1014](docs/decisions/1014-codeql-runs-through-a-workflow-of-the-repositorys-own-so-it-analyzes-pull-requests-from-forks.md))
 - The tests cover every `Create` overload that takes arguments, `Disposable.Shared`, `AsyncDisposable.Shared` and `AsyncDisposable.Aggregate(disposable)`, 97.9% of the statements in all, and `docs/assurance-case.md` names the property tests and the coverage among its evidence.
 - NCode Review reviews a pull request from a fork once it is marked ready and never approves it: `.github/workflows/code-review.yml` pins NCodeGroup/code-review v1.7.0 and passes `review-forks: true`, and a clean review approves Dependabot's own pull requests. ([NCodeGroup/code-review#251](https://github.com/NCodeGroup/code-review/issues/251), [project-template ADR-0043](docs/decisions/project-template/0043-ncode-review-reviews-a-forks-ready-pull-request-and-never-approves-it.md), [project-template ADR-0041](docs/decisions/project-template/0041-ncode-review-reviews-and-approves-dependabots-pull-requests.md))
-- The project template is v0.145.0: .NET code targets only LTS releases and the build fails on a Standard Term Support target framework, `/decompose-issue` splits an epic into stories, `CONTRIBUTING.md` says a fork's author, not a maintainer, brings its pull request up to date, and `README.md` opens with the header the template renders from `.copier-answers.yml`; CI warns when the header or the README's layout drifts. ([project-template ADR-0155](docs/decisions/project-template/0155-dotnet-code-targets-only-lts-releases-and-prose-names-no-dotnet-version.md), [project-template ADR-0044](docs/decisions/project-template/0044-a-fork-pull-request-merges-without-a-bypass.md), [project-template ADR-0055](docs/decisions/project-template/0055-a-librarys-readme-header-is-a-template-owned-block.md))
+- The project template is v0.145.0: .NET code targets only LTS releases and the build fails on a Standard Term Support target framework, `/decompose-issue` splits an epic into stories, `CONTRIBUTING.md` says a fork's author, not a maintainer, brings its pull request up to date, and `README.md` opens with the header the template renders from `.copier-answers.yml`. ([project-template ADR-0155](docs/decisions/project-template/0155-dotnet-code-targets-only-lts-releases-and-prose-names-no-dotnet-version.md), [project-template ADR-0044](docs/decisions/project-template/0044-a-fork-pull-request-merges-without-a-bypass.md), [project-template ADR-0055](docs/decisions/project-template/0055-a-librarys-readme-header-is-a-template-owned-block.md))
 - The contribution policy is `curated`: issues and discussion are welcome, and code is by invitation while the design settles, as `README.md` and `CONTRIBUTING.md` say; `docs/replies.md` holds the replies the maintainers post to people outside the project. ([#100](https://github.com/NCodeGroup/NCode.Disposables/issues/100), [project-template ADR-0052](docs/decisions/project-template/0052-each-repository-states-its-contribution-policy-and-the-baseline-enforces-it.md), [project-template ADR-0058](docs/decisions/project-template/0058-a-projects-contribution-policy-is-cited-from-its-readme.md))
+- The project template is v0.153.0: the package readme nuget.org shows opens with the template's package header, `README.md`'s `## Project` list opens with the template's block, and CI's README check, which warned, fails on a gap in the header, the layout or either block. ([project-template ADR-0061](docs/decisions/project-template/0061-a-librarys-package-readmes-and-project-list-are-template-owned-blocks.md))
+- Packages are published from the `nuget` environment, which takes release tags only, with no approval after the merge, as `GOVERNANCE.md`, `SECURITY.md`, `docs/architecture.md`, `docs/assurance-case.md` and `.github/workflows/publish.yml` say. ([project-template ADR-0135](docs/decisions/project-template/0135-packages-are-published-from-a-github-release-through-trusted-publishing.md), [project-template ADR-0063](docs/decisions/project-template/0063-the-default-branch-is-always-deployable-and-the-merge-gate-is-the-only-gate.md))
+- `AGENTS.md`'s Landing section names the `merge` key and keeps `merge: person`, so a person still merges every pull request. ([project-template ADR-0065](docs/decisions/project-template/0065-under-merge-auto-an-agent-lands-a-clean-pull-request-through-auto-merge.md))
 
 ## [9.0.0] - 2026-11-25
 
@@ -254,7 +261,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release for .NET Framework 4.5.1: `IDisposable` implementations for common resource management patterns, such as actions, aggregates, collections and shared references.
 
-[Unreleased]: https://github.com/NCodeGroup/NCode.Disposables/compare/v9.0.0...HEAD
+[Unreleased]: https://github.com/NCodeGroup/NCode.Disposables/compare/v9.1.0...HEAD
+[9.1.0]: https://github.com/NCodeGroup/NCode.Disposables/compare/v9.0.0...v9.1.0
 [9.0.0]: https://github.com/NCodeGroup/NCode.Disposables/compare/v8.0.1...v9.0.0
 [8.0.1]: https://github.com/NCodeGroup/NCode.Disposables/compare/v8.0.0...v8.0.1
 [8.0.0]: https://github.com/NCodeGroup/NCode.Disposables/compare/v7.1.0...v8.0.0
