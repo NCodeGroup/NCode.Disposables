@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Package validation compares each package with the published 9.1.0 package.
-- The project template is v0.154.0: the repository's `.copier-answers.yml`, `AGENTS.md` Landing section and default-branch workflows are the manifest the template's `tools/Set-RepositoryBaseline.ps1 -Repo NCodeGroup/NCode.Disposables` reads the required checks from, `.template/Update-Project.ps1` ends each update with that command, and CI's `Markdown checks` job leaves out Markdown files under a `vendor/` folder. ([#103](https://github.com/NCodeGroup/NCode.Disposables/issues/103), [project-template ADR-0068](docs/decisions/project-template/0068-a-repositorys-answers-are-its-manifest-and-the-baseline-needs-only-its-name.md))
+- The project template is v0.154.1: the repository's `.copier-answers.yml`, `AGENTS.md` Landing section and default-branch workflows are the manifest the template's `tools/Set-RepositoryBaseline.ps1 -Repo NCodeGroup/NCode.Disposables` reads the required checks from, `.template/Update-Project.ps1` ends each update with that command, CI's `Markdown checks` job leaves out Markdown files under a `vendor/` folder, `.github/workflows/raise-baseline.yml` raises the package validation baseline on the default branch as it is once nuget.org lists a release, so a workflow change merged while it waits no longer gets its push refused, and `README.md`'s `## Project` list links `CHANGELOG.md`. ([#103](https://github.com/NCodeGroup/NCode.Disposables/issues/103), [project-template ADR-0068](docs/decisions/project-template/0068-a-repositorys-answers-are-its-manifest-and-the-baseline-needs-only-its-name.md))
 
 ## [9.1.0] - 2026-11-30
 
