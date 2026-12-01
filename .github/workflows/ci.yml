@@ -99,9 +99,10 @@ jobs:
         if: hashFiles('**/*.csproj', '**/*.sln', '**/*.slnx') != ''
         run: ./.template/Test-ReproducibleBuild.ps1
 
-  # Checks every Markdown file Git tracks: each relative link and heading anchor points to something that exists. The
-  # merge gate requires this job (the template's ADR-0064). It runs on the runner's own Node.js, in any stack, and holds
-  # no permission beyond the workflow's contents: read.
+  # Checks every Markdown file Git tracks outside a vendor/ folder, whose copies keep their source's links: each
+  # relative link and heading anchor points to something that exists. The merge gate requires this job (the template's
+  # ADR-0064). It runs on the runner's own Node.js, in any stack, and holds no permission beyond the workflow's
+  # contents: read.
   markdown:
     name: Markdown checks
     runs-on: ubuntu-latest
