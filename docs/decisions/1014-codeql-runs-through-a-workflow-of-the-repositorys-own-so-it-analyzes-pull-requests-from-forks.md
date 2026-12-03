@@ -32,8 +32,8 @@ Code scanning refuses an advanced setup's results while default setup is on, so 
 
 ## Decision
 
-**`.github/workflows/codeql.yml` runs CodeQL on every push to `main`, every pull request, a fork's included, every
-merge queue entry and once a week, and the repository's code scanning settings keep default setup off.**
+**`.github/workflows/codeql.yml` runs CodeQL on every push to `main`, every pull request, a fork's included, and once
+a week, and the repository's code scanning settings keep default setup off.**
 
 1. The workflow analyzes the languages default setup analyzed, `actions`, `csharp` and `javascript-typescript`, each
    with `build-mode: none` and the `security-extended` query suite, the one default setup names `extended`.
@@ -42,6 +42,10 @@ merge queue entry and once a week, and the repository's code scanning settings k
 3. The ruleset's code-scanning rule stays as it is: it asks for the results of the tool named `CodeQL`, which either
    setup uploads.
 4. A language the repository adds that CodeQL analyzes is added to the workflow's matrix in the same change.
+5. A merge queue entry starts the workflow and skips its `analyze` job, with `if: github.event_name != 'merge_group'`:
+   GitHub's code-scanning rule doesn't apply to a merge group, the `push` run analyzes the same merge commit, and an
+   upload after the queue deletes its ref fails on that commit and stops the line
+   ([project-template ADR-0084](project-template/0084-a-merge-queues-codeql-run-analyzes-nothing.md)).
 
 ## Options considered
 
@@ -79,4 +83,5 @@ merge queue entry and once a week, and the repository's code scanning settings k
 - [NCodeGroup/project-template#541](https://github.com/NCodeGroup/project-template/issues/541)
 - [ADR-0005](project-template/0005-the-default-branch-accepts-changes-only-through-pull-requests.md),
   [ADR-0020](project-template/0020-github-projects-are-scored-by-openssf-scorecard.md),
-  [ADR-0030](project-template/0030-the-code-scanning-rule-is-added-only-where-codeql-analyzes-a-language.md)
+  [ADR-0030](project-template/0030-the-code-scanning-rule-is-added-only-where-codeql-analyzes-a-language.md),
+  [ADR-0084](project-template/0084-a-merge-queues-codeql-run-analyzes-nothing.md)
