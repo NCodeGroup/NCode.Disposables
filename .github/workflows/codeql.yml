@@ -5,6 +5,9 @@ name: CodeQL
 # analyzes actions, csharp and javascript-typescript with the security-extended query suite, and a language the
 # repository adds that CodeQL analyzes goes into the matrix below in the same change. GitHub refuses this workflow's
 # results while default setup is on, so the repository's code scanning settings keep default setup off.
+# scorecard.yml, dependency-review.yml and tag-release.yml read whether the repository is public with the same step, and
+# name this comment as the list of the copies the project adds in workflows of its own. This workflow, the repository's
+# own (ADR-1014), has no copy of that step. The project's own copies: none.
 on:
   push:
     branches: [main]
