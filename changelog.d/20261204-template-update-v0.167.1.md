@@ -1,0 +1,3 @@
+### Changed
+
+- The project template is v0.167.1: `/run-epic` asks once, before its first action, whether to run one pass or run on autopilot, and `mode:pass` or `mode:autopilot` in the request answers it up front, a Claude Code cloud session's hourly `/run-epic` check-in runs one pass with `mode:pass`, and a pull request that a renumber or merge step merged the default branch into lands with a merge commit or a squash, never by rebasing. ([project-template ADR-0088](docs/decisions/project-template/0088-the-epic-runner-asks-once-whether-to-run-one-pass-or-run-on-autopilot.md), [project-template ADR-0089](docs/decisions/project-template/0089-a-pull-request-holding-a-merge-of-the-default-branch-never-lands-by-rebasing.md))
