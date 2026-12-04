@@ -1,0 +1,3 @@
+### Changed
+
+- The project template is v0.166.0: `.template/Publish-Release.ps1 -Notes <version> -OutFile <file>` writes a version's release notes from the changelog and the entry files in `changelog.d/` without tagging or publishing anything, and `.github/workflows/codeql.yml` lists the project's own copies of the step that reads whether the repository is public on a header comment line that starts `The project's own copies:`, where the template's workflows now look for them. ([project-template ADR-0087](docs/decisions/project-template/0087-notes-come-from-publish-release-and-release-none-folds-every-entry-file.md), [ADR-1014](docs/decisions/1014-codeql-runs-through-a-workflow-of-the-repositorys-own-so-it-analyzes-pull-requests-from-forks.md))
