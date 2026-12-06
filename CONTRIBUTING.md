@@ -27,7 +27,7 @@ Once in each clone, run `git config core.hooksPath .githooks`. It turns on `.git
 | The local gate before a push | `./build/gate.ps1 -Fast` |
 | Only the tests a filter matches | `./build/gate.ps1 -Fast -Filter 'FullyQualifiedName~OrderStore'` |
 
-The gate restores the tools, checks the sample keys, that the READMEs' samples match their tests and that the API map covers the public API, then runs the Definition of Done, which checks the decision index, checks the Markdown links as CI's Markdown checks job does when Node.js is on `PATH`, checks the formatting, builds in Release with warnings as errors, runs the tests, packs and ends with `Definition of Done: PASSED`. CI runs `./build/gate.ps1` on every pull request. A README sample is a test in `tests/NCode.Disposables.Tests/ReadmeSamplesTests.cs`: change it there and run `dotnet mdsnippets` to copy it into the READMEs ([ADR-1000](docs/decisions/1000-readme-samples-are-compiled-tests-that-markdownsnippets-copies-into-the-readmes.md)).
+The gate restores the tools, checks the sample keys, that the READMEs' samples match their tests and that the API map covers the public API, then runs the Definition of Done, which checks the formatting, checks the decision index, checks the Markdown links as CI's Markdown checks job does when Node.js is on `PATH`, builds in Release with warnings as errors, runs the tests, packs and ends with `Definition of Done: PASSED`. CI runs `./build/gate.ps1` on every pull request. A README sample is a test in `tests/NCode.Disposables.Tests/ReadmeSamplesTests.cs`: change it there and run `dotnet mdsnippets` to copy it into the READMEs ([ADR-1000](docs/decisions/1000-readme-samples-are-compiled-tests-that-markdownsnippets-copies-into-the-readmes.md)).
 
 ## Make a Change
 
