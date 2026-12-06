@@ -64,14 +64,14 @@ toolchain = resolve(toolchain);
 const site = join(toolchain, 'scripts', 'site.mjs');
 if (!existsSync(site)) {
   console.error(
-    `No NCodeGroup/docs toolchain at ${toolchain}: clone https://github.com/NCodeGroup/docs there and run "npm ci --ignore-scripts" in it, or name its folder with --toolchain <folder> or DOCS_TOOLCHAIN.`,
+    `No NCodeGroup/docs toolchain at ${toolchain}: clone https://github.com/NCodeGroup/docs there and run "pnpm install --frozen-lockfile" in it, or name its folder with --toolchain <folder> or DOCS_TOOLCHAIN.`,
   );
   process.exit(1);
 }
 
 const [command, ...rest] = remaining;
-// This runs Node.js, never npm, so no separator has to pass npm's PowerShell shim, and a relative path in an
-// option starts from the current folder, as scripts/site.mjs resolves it.
+// This runs Node.js, never a package manager, so a relative path in an option starts from the current folder, as
+// scripts/site.mjs resolves it.
 const result = spawnSync(process.execPath, command === undefined ? [site] : [site, command, library, ...rest], {
   stdio: 'inherit',
 });
