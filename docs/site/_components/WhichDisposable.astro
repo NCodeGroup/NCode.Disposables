@@ -10,7 +10,7 @@
 // JavaScript, every question shows as a radio group, and each answer says where it leads.
 // Usage: <WhichDisposable />, above the page's <DisposableCard> elements.
 import disposables from '@site/components/data/disposables.json';
-import { inline } from '@site/components/lib/text';
+import { inline } from '@ncodegroup/docs/components';
 
 type Answer = { text: string; next?: string; outcome?: string };
 const questions = disposables.questions as { id: string; text: string; answers: Answer[] }[];

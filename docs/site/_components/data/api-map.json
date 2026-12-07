@@ -1,5 +1,5 @@
 {
-  "$comment": "The API map on /reference/api-map/, drawn by ApiMap.astro. Every line of src/NCode.Disposables/PublicAPI.Shipped.txt is in exactly one entry's api, which build/Assert-ApiMap.ps1 checks. Text fields take code and [links](/x/).",
+  "$comment": "The API map on /reference/api-map/, drawn by the toolchain's ApiMap component. Every line of src/NCode.Disposables/PublicAPI.Shipped.txt is in exactly one entry's api, which build/Assert-ApiMap.ps1 checks. Text fields take code and [links](/x/).",
   "groups": [
     {
       "id": "factories",

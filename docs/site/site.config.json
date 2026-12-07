@@ -4,6 +4,7 @@
   "description": "Building blocks for IDisposable and IAsyncDisposable in .NET: run code on dispose, dispose many resources in reverse order, replace, guard and share resources, cancel on dispose, scope a lock and dispose on a synchronization context.",
   "product": "Disposables",
   "mark": "ncode",
+  "package": { "id": "NCode.Disposables", "bestPractices": "17114" },
   "repository": {
     "url": "https://github.com/NCodeGroup/NCode.Disposables",
     "branch": "main"
@@ -22,7 +23,6 @@
     },
     {
       "label": "Guides",
-      "collapsed": true,
       "items": [
         { "slug": "guides/run-code-on-dispose", "label": "Run code on dispose" },
         { "slug": "guides/dispose-many-resources", "label": "Dispose many together" },

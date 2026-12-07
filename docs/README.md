@@ -15,8 +15,8 @@ offers. Every document in `docs/` has a line here.
   template's own decisions in [decisions/project-template/](decisions/project-template/README.md).
 - [replies.md](replies.md): the standard replies to people outside the project, for declining an issue, closing a pull
   request and answering a claim, which the maintainers post word for word.
-- [site/](site/index.mdx): the content of the documentation site, its pages as `.mdx` files, its components and data in
-  `_components/`, and its settings in `site.config.json`. The shared toolchain in
+- [site/](site/index.mdx): the content of the documentation site, its pages as `.mdx` files, the drawings only it has
+  and their data in `_components/`, and its settings in `site.config.json`. The shared toolchain in
   [NCodeGroup/docs](https://github.com/NCodeGroup/docs) builds it
   ([ADR-1009](decisions/1009-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md)),
   and the samples its pages show are tests in `tests/NCode.Disposables.Site.Tests`
