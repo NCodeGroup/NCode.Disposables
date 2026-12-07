@@ -7,9 +7,8 @@
 // cannot disagree. Each row is a card, one per outcome, its yes-or-no facts side by side where they fit, so no column
 // is hidden at any width. Usage:
 // <BehaviorMatrix />
-import { Status } from '@ncodegroup/docs/components';
+import { inline, Status, sitePath } from '@ncodegroup/docs/components';
 import disposables from '@site/components/data/disposables.json';
-import { inline, sitePath } from '@site/components/lib/text';
 
 const rows = disposables.outcomes.map((outcome) => {
   const behavior = outcome.behavior as Record<string, boolean | string | null>;
