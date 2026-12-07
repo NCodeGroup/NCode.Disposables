@@ -35,7 +35,7 @@ Three resources go into one collection, and one `Dispose` releases all of them.
 ```cs snippet=SiteQuickStartMany
 ```
 
-## What it does. What it does not.
+## What it does, and what it does not
 
 <CardGrid>
 <Card title="It does">
@@ -65,9 +65,8 @@ Three resources go into one collection, and one `Dispose` releases all of them.
 
 ## Find your situation
 
-Each guide is one situation, its code and its pitfalls.
+<Situations>
 
-<LandingSituations>
 - **I clean up after my own code, and I need to…**
   - [run code when a scope ends](/guides/run-code-on-dispose/)
   - [cancel work when a scope ends](/guides/cancel-on-dispose/)
@@ -83,11 +82,12 @@ Each guide is one situation, its code and its pitfalls.
   - [know what runs once and what runs every time](/concepts/once-or-every-time/)
   - [know what happens to a resource that arrives late](/concepts/disposal-status/)
   - [see every type side by side](/reference/behavior/)
-</LandingSituations>
 
-Not sure which type you need? [Which disposable?](/start/which-disposable/) asks a few questions and names one.
+</Situations>
 
 ## In the package
+
+<Badges />
 
 - One assembly, `NCode.Disposables`, with every type in the namespace `NCode.Disposables`. It has no dependencies,
   performs no I/O, starts no threads and keeps no mutable static state.
