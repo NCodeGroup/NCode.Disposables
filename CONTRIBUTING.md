@@ -46,7 +46,7 @@ To write a page:
 
 1. Add an `.mdx` file under `docs/site/`, never `.md`, with a `title` in its frontmatter. Its path is its URL: `docs/site/guides/share-a-resource.mdx` is `/guides/share-a-resource/`.
 2. List it in the `sidebar` of `docs/site/site.config.json`, which names only pages that exist.
-3. Write a link to another page from the site's root, with a trailing slash and without `/NCode.Disposables`: `[share a resource](/guides/share-a-resource/)`.
+3. Write a link to another page from the site's root, with a trailing slash and without `/Disposables`: `[share a resource](/guides/share-a-resource/)`.
 4. Never type C# that must compile into a page. Include a sample by its key, with an empty code block:
 
    ````md

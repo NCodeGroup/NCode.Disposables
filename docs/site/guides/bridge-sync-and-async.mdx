@@ -48,7 +48,7 @@ See [synchronous and asynchronous disposal](/concepts/sync-and-async/).
 
 - **Adapting `null`.**
   - *You write* `AsyncDisposable.Adapt(maybeNull)`.
-  - *What happens:* it throws `ArgumentNullException`, as [ADR-1008](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1008-a-disposable-that-wraps-a-resource-rejects-a-null-resource.md) records.
+  - *What happens:* it throws `ArgumentNullException`, as [ADR-1008](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1008-a-disposable-that-wraps-a-resource-rejects-a-null-resource.md) records.
   - *Write instead:* `await maybeNull.DisposeAsyncIfAvailable()`, which does nothing for `null`.
 - **Disposing a stream through a synchronous collection.**
   - *You write* `Disposable.Collection(stream)`.

@@ -1,7 +1,7 @@
 <!-- template:package-header -->
 # NCode.Disposables
 
-[![CI](https://github.com/NCodeGroup/NCode.Disposables/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NCodeGroup/NCode.Disposables/actions/workflows/ci.yml?query=branch%3Amain) [![Target framework](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FNCode.Disposables%2Fmain%2Fsrc%2FNCode.Disposables%2FNCode.Disposables.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4)](https://www.nuget.org/packages/NCode.Disposables#supportedframeworks-body-tab) [![Documentation](https://img.shields.io/badge/docs-disposables.ncode.io-512BD4)](https://disposables.ncode.io/) [![License](https://img.shields.io/github/license/NCodeGroup/NCode.Disposables)](https://github.com/NCodeGroup/NCode.Disposables/blob/main/LICENSE.txt)
+[![CI](https://github.com/NCodeGroup/Disposables/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/NCodeGroup/Disposables/actions/workflows/ci.yml?query=branch%3Amain) [![Target framework](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Fraw.githubusercontent.com%2FNCodeGroup%2FDisposables%2Fmain%2Fsrc%2FNCode.Disposables%2FNCode.Disposables.csproj&query=%2F%2FTargetFramework%20%7C%20%2F%2FTargetFrameworks&label=target&logo=dotnet&color=512BD4)](https://www.nuget.org/packages/NCode.Disposables#supportedframeworks-body-tab) [![Documentation](https://img.shields.io/badge/docs-disposables.ncode.io-512BD4)](https://disposables.ncode.io/) [![License](https://img.shields.io/github/license/NCodeGroup/Disposables)](https://github.com/NCodeGroup/Disposables/blob/main/LICENSE.txt)
 <!-- /template:package-header -->
 
 Building blocks for `IDisposable` and `IAsyncDisposable` in .NET: run an action on dispose, dispose many resources in reverse order, hold a swappable, serial or single-assignment resource, guard a resource until ownership moves on, cancel on dispose, share a resource through reference-counted leases, scope a lock, and dispose on a synchronization context.
@@ -12,7 +12,7 @@ Building blocks for `IDisposable` and `IAsyncDisposable` in .NET: run an action 
 dotnet add package NCode.Disposables
 ```
 
-The package depends on no other package. Its target frameworks are the ones its `.csproj` declares; they are listed on [nuget.org's Frameworks tab](https://www.nuget.org/packages/NCode.Disposables#supportedframeworks-body-tab) and shown by the badge above. [CHANGELOG.md](https://github.com/NCodeGroup/NCode.Disposables/blob/main/CHANGELOG.md) records when a framework is added or dropped.
+The package depends on no other package. Its target frameworks are the ones its `.csproj` declares; they are listed on [nuget.org's Frameworks tab](https://www.nuget.org/packages/NCode.Disposables#supportedframeworks-body-tab) and shown by the badge above. [CHANGELOG.md](https://github.com/NCodeGroup/Disposables/blob/main/CHANGELOG.md) records when a framework is added or dropped.
 
 ## Example
 
@@ -68,8 +68,8 @@ second.Dispose(); // log: "connection closed"
 ## Learn more
 
 - [Documentation site](https://disposables.ncode.io/): a quick start, a picker for the type you need, a guide for each task and the API map
-- [README and samples](https://github.com/NCodeGroup/NCode.Disposables#readme): every type, with a tested sample for each
-- [API overview](https://github.com/NCodeGroup/NCode.Disposables#api-overview)
-- [Thread safety](https://github.com/NCodeGroup/NCode.Disposables#thread-safety)
-- [Changelog](https://github.com/NCodeGroup/NCode.Disposables/blob/main/CHANGELOG.md)
-- [Report a vulnerability or verify a package](https://github.com/NCodeGroup/NCode.Disposables/blob/main/SECURITY.md)
+- [README and samples](https://github.com/NCodeGroup/Disposables#readme): every type, with a tested sample for each
+- [API overview](https://github.com/NCodeGroup/Disposables#api-overview)
+- [Thread safety](https://github.com/NCodeGroup/Disposables#thread-safety)
+- [Changelog](https://github.com/NCodeGroup/Disposables/blob/main/CHANGELOG.md)
+- [Report a vulnerability or verify a package](https://github.com/NCodeGroup/Disposables/blob/main/SECURITY.md)

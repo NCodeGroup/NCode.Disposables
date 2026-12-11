@@ -37,15 +37,17 @@ The packages are built in CI from a tagged commit of this repository, determinis
 
 - Each package's PDB maps every source file to its commit in this repository, and its symbol package (`.snupkg`) is on the nuget.org symbol server. With Source Link and the nuget.org symbol server turned on in your debugger, you step into the exact source a package was built from. NuGet Package Explorer shows whether a package's Source Link and deterministic build are valid.
 - nuget.org signs every package it accepts: `dotnet nuget verify --all <package>.nupkg` checks that signature.
-- Each release published through `publish.yml` carries build provenance: `gh attestation verify <package>.nupkg --repo NCodeGroup/NCode.Disposables` checks that a package was built by this repository's workflows from the tagged commit.
+- Each release published through `publish.yml` carries build provenance: `gh attestation verify <package>.nupkg --repo NCodeGroup/Disposables` checks that a package was built by this repository's workflows from the tagged commit. A package of version 9.1.0 or earlier was built before the repository took the name `Disposables`, and its provenance names the old one: check it with `--repo NCodeGroup/NCode.Disposables`.
 
 ## Verify a Release
 
 While the repository is public, the Tag and publish release workflow signs each release tag with [gitsign](https://github.com/sigstore/gitsign), through Sigstore's keyless signing, so no signing key exists to leak. Tags after v6.0.0 are signed. With gitsign installed, check a tag in a clone of the repository:
 
 ```shell
-gitsign verify-tag --certificate-identity https://github.com/NCodeGroup/NCode.Disposables/.github/workflows/tag-release.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com <tag>
+gitsign verify-tag --certificate-identity https://github.com/NCodeGroup/Disposables/.github/workflows/tag-release.yml@refs/heads/main --certificate-oidc-issuer https://token.actions.githubusercontent.com <tag>
 ```
+
+A tag of v9.1.0 or earlier was signed before the repository took the name `Disposables`, so its certificate names the old one: check it with `--certificate-identity https://github.com/NCodeGroup/NCode.Disposables/.github/workflows/tag-release.yml@refs/heads/main`.
 
 ## Scope
 

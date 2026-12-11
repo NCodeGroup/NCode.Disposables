@@ -44,7 +44,7 @@ Three resources go into one collection, and one `Dispose` releases all of them.
   every call.
 - Dispose a collection's items in reverse order, every one even when one throws.
 - Dispose a resource handed to a holder that is already disposed.
-  [ADR-1004](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1004-a-resource-handed-to-a-disposed-holder-is-disposed.md)
+  [ADR-1004](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1004-a-resource-handed-to-a-disposed-holder-is-disposed.md)
 - Share one resource through reference-counted leases.
 - Dispose a resource on its `SynchronizationContext`.
 - Scope a `SemaphoreSlim` or `ReaderWriterLockSlim` lock in a struct that allocates nothing.
@@ -95,6 +95,6 @@ Three resources go into one collection, and one `Dispose` releases all of them.
   [nuget.org](https://www.nuget.org/packages/NCode.Disposables#supportedframeworks-body-tab) lists.
 - Every C# sample on this site is a test the pull request build compiles and runs.
 - The reasons behind the design are on record in
-  [docs/decisions](https://github.com/NCodeGroup/NCode.Disposables/tree/main/docs/decisions).
+  [docs/decisions](https://github.com/NCodeGroup/Disposables/tree/main/docs/decisions).
 - Apache License 2.0, copyright NCode Group. A vulnerability is reported privately, as the
-  [security policy](https://github.com/NCodeGroup/NCode.Disposables/blob/main/SECURITY.md) says.
+  [security policy](https://github.com/NCodeGroup/Disposables/blob/main/SECURITY.md) says.

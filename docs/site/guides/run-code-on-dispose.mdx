@@ -35,7 +35,7 @@ The `Func` overloads discard the delegate's result, so a method that returns a v
 
 ## Run asynchronous code
 
-`AsyncDisposable.Create` takes a `Func<ValueTask>`, or an `Action` that it runs synchronously. Its state overloads take only `Func<…, ValueTask>`, so a `Task`-returning lambda is never dropped, as [ADR-1005](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1005-disposables-are-concrete-sealed-types-that-report-their-disposal-status.md) records.
+`AsyncDisposable.Create` takes a `Func<ValueTask>`, or an `Action` that it runs synchronously. Its state overloads take only `Func<…, ValueTask>`, so a `Task`-returning lambda is never dropped, as [ADR-1005](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1005-disposables-are-concrete-sealed-types-that-report-their-disposal-status.md) records.
 
 ```cs snippet=AsyncActionDisposable
 ```

@@ -16,7 +16,7 @@ Code that opens several resources has to close all of them, even when one fails 
 
 ## Add after disposal
 
-An item added to a collection that is already disposed is disposed at once and not kept, as [ADR-1004](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1004-a-resource-handed-to-a-disposed-holder-is-disposed.md) records.
+An item added to a collection that is already disposed is disposed at once and not kept, as [ADR-1004](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1004-a-resource-handed-to-a-disposed-holder-is-disposed.md) records.
 
 ```cs snippet=CollectionLateAdd
 ```
@@ -52,7 +52,7 @@ A collection disposes every item even when one throws. One failure is rethrown a
 
 ## Items that are also IAsyncDisposable
 
-A type such as `Stream` implements both interfaces. Synchronous disposal disposes such an item through `IDisposable`, as [ADR-1001](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1001-synchronous-disposal-disposes-an-item-that-implements-both-interfaces-through-idisposable.md) records. Use `AsyncDisposable.Collection` when you want `DisposeAsync` to run.
+A type such as `Stream` implements both interfaces. Synchronous disposal disposes such an item through `IDisposable`, as [ADR-1001](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1001-synchronous-disposal-disposes-an-item-that-implements-both-interfaces-through-idisposable.md) records. Use `AsyncDisposable.Collection` when you want `DisposeAsync` to run.
 
 ```cs snippet=CollectionStream
 ```

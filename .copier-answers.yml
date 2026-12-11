@@ -20,7 +20,7 @@ project_description: 'Building blocks for IDisposable and IAsyncDisposable in .N
     cancel on dispose, share a resource through reference-counted leases, scope a
     lock, and dispose on a synchronization context.'
 project_name: NCode.Disposables
-repository: NCodeGroup/NCode.Disposables
+repository: NCodeGroup/Disposables
 stack: dotnet
 test_command: dotnet test
 uses_node: false

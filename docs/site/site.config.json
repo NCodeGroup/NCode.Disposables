@@ -6,7 +6,7 @@
   "mark": "ncode",
   "package": { "id": "NCode.Disposables", "bestPractices": "17114" },
   "repository": {
-    "url": "https://github.com/NCodeGroup/NCode.Disposables",
+    "url": "https://github.com/NCodeGroup/Disposables",
     "branch": "main"
   },
   "site": {
@@ -46,7 +46,7 @@
     { "label": "Reference", "items": ["reference/behavior", "reference/api-map"] }
   ],
   "social": [
-    { "label": "GitHub", "href": "https://github.com/NCodeGroup/NCode.Disposables" },
+    { "label": "GitHub", "href": "https://github.com/NCodeGroup/Disposables" },
     { "label": "NuGet", "href": "https://www.nuget.org/packages/NCode.Disposables/" }
   ],
   "samples": ["tests/**/*.cs"],
