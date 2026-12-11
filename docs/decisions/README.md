@@ -74,8 +74,9 @@ override in `AGENTS.md`.
 | [1007](1007-behavior-is-chosen-by-a-factory-name-not-a-flag-parameter.md) | Behavior is chosen by a factory's name, not a flag parameter | Accepted |
 | [1008](1008-a-disposable-that-wraps-a-resource-rejects-a-null-resource.md) | A disposable that wraps a resource rejects a null resource | Accepted |
 | [1009](1009-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md) | The documentation site is narrative guides, built by a shared toolchain outside this repository | Accepted |
-| [1010](1010-site-samples-are-compiled-tests-in-a-project-of-their-own-included-by-key-when-the-site-is-built.md) | Site samples are compiled tests in a project of their own, included by key when the site is built | Accepted |
+| [1010](1010-site-samples-are-compiled-tests-in-a-project-of-their-own-included-by-key-when-the-site-is-built.md) | Site samples are compiled tests in a project of their own, included by key when the site is built | Accepted (amended by 1015) |
 | [1011](1011-ncodegroup-docs-releases-are-taken-without-a-cooldown-during-the-build-out.md) | NCodeGroup/docs releases are taken without a cooldown during the build-out | Accepted |
 | [1012](1012-the-documentation-site-is-published-to-github-pages-from-the-default-branch.md) | The documentation site is published to GitHub Pages from the default branch | Accepted |
 | [1013](1013-the-documentation-site-is-served-at-disposables-ncode-io.md) | The documentation site is served at disposables.ncode.io | Accepted |
 | [1014](1014-codeql-runs-through-a-workflow-of-the-repositorys-own-so-it-analyzes-pull-requests-from-forks.md) | CodeQL runs through a workflow of the repository's own, so it analyzes pull requests from forks | Accepted |
+| [1015](1015-site-samples-are-kept-out-of-code-coverage-by-their-projects-run-settings.md) | Site samples are kept out of code coverage by their project's run settings (amends 1010) | Accepted |
