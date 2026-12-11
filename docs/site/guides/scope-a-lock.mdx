@@ -35,7 +35,7 @@ An upgradeable read lock lets you read, decide to write, and take the write lock
 
 ## Why a struct
 
-The scope is a `ValueDisposable<T>` built on one cached delegate, so taking a lock allocates nothing, as [ADR-1006](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1006-value-disposables-and-lock-scopes-are-non-idempotent-structs.md) records. A struct has no identity, so every copy of a scope releases the lock again, which is why you dispose it once. See [once, or on every call](/concepts/once-or-every-time/).
+The scope is a `ValueDisposable<T>` built on one cached delegate, so taking a lock allocates nothing, as [ADR-1006](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1006-value-disposables-and-lock-scopes-are-non-idempotent-structs.md) records. A struct has no identity, so every copy of a scope releases the lock again, which is why you dispose it once. See [once, or on every call](/concepts/once-or-every-time/).
 
 ## Pitfalls
 
