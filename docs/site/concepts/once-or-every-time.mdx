@@ -21,7 +21,7 @@ The holders swap their resource atomically, and a collection's members take one 
 
 ## Structs run it on every dispose
 
-`ValueDisposable<TState>`, `AsyncValueDisposable<TState>`, the lock scopes and the leases are `readonly struct`s. They allocate nothing, a copy is the same disposable, and every dispose of every copy runs again. Dispose each once, through `using`. The reasoning is in [ADR-1006](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1006-value-disposables-and-lock-scopes-are-non-idempotent-structs.md).
+`ValueDisposable<TState>`, `AsyncValueDisposable<TState>`, the lock scopes and the leases are `readonly struct`s. They allocate nothing, a copy is the same disposable, and every dispose of every copy runs again. Dispose each once, through `using`. The reasoning is in [ADR-1006](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1006-value-disposables-and-lock-scopes-are-non-idempotent-structs.md).
 
 ```cs snippet=ValueDisposable
 ```
@@ -38,7 +38,7 @@ A lock scope is a struct too, so disposing one twice releases the lock twice:
 
 ## The name says which
 
-Where a type can behave either way, the factory's name says which. The default is the first column, and the behavior named for the other is the second. No member takes a `bool` that picks a behavior ([ADR-1007](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1007-behavior-is-chosen-by-a-factory-name-not-a-flag-parameter.md)).
+Where a type can behave either way, the factory's name says which. The default is the first column, and the behavior named for the other is the second. No member takes a `bool` that picks a behavior ([ADR-1007](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1007-behavior-is-chosen-by-a-factory-name-not-a-flag-parameter.md)).
 
 | The default | Named for the other behavior |
 | --- | --- |

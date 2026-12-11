@@ -26,11 +26,11 @@ Each form of a collection disposes an item through its own interface:
 ```cs snippet=SiteBridgeSyncAndAsyncBothForms
 ```
 
-An item that implements only `IAsyncDisposable` is not disposed by `DisposeAll()`. It disposes the other items, then throws `InvalidOperationException`, and `DisposeAllIgnoringExceptions()` does not ignore that. [ADR-1001](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1001-synchronous-disposal-disposes-an-item-that-implements-both-interfaces-through-idisposable.md) records the decision.
+An item that implements only `IAsyncDisposable` is not disposed by `DisposeAll()`. It disposes the other items, then throws `InvalidOperationException`, and `DisposeAllIgnoringExceptions()` does not ignore that. [ADR-1001](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1001-synchronous-disposal-disposes-an-item-that-implements-both-interfaces-through-idisposable.md) records the decision.
 
 ## Two names for two interfaces
 
-`AsSharedReference()` returns a lease that disposes with `Dispose`, and `AsAsyncSharedReference()` returns one that disposes with `DisposeAsync`. A name is never used for both, as [ADR-1002](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1002-the-async-shared-reference-extension-is-asasyncsharedreference.md) records.
+`AsSharedReference()` returns a lease that disposes with `Dispose`, and `AsAsyncSharedReference()` returns one that disposes with `DisposeAsync`. A name is never used for both, as [ADR-1002](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1002-the-async-shared-reference-extension-is-asasyncsharedreference.md) records.
 
 ```cs snippet=AsAsyncSharedReference
 ```
