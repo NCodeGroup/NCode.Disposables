@@ -1,6 +1,6 @@
 # 1010. Site samples are compiled tests in a project of their own, included by key when the site is built
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by 1015)
 - **Date:** 2026-11-25
 - **Deciders:** NCode.Disposables maintainers
 
