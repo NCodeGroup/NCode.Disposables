@@ -14,8 +14,8 @@ references Microsoft.NET.Test.Sdk, which brings Microsoft.CodeCoverage, so any r
 collector with `--collect`. `build/dod.ps1` collects `Code Coverage;Format=cobertura` from every test project when the
 `coverage_gate` answer in `.copier-answers.yml` is `true` (project-template
 [ADR-0026](project-template/0026-tests-gate-coverage-at-the-gold-thresholds-and-a-release-waits-for-them.md)), and
-`.template/Test-Coverage.ps1` merges the reports line by line, so a line a sample runs counts as covered. Collected
-that way, the samples alone cover 549 of the library's 1188 lines (measured on 2026-12-11).
+`.template/Test-Coverage.ps1` merges the reports line by line, so a line a sample runs
+counts as covered and inflates the library's coverage.
 
 ## Decision
 
