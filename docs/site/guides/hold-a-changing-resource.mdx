@@ -10,7 +10,7 @@ A field that holds a connection, a subscription or a file has to decide what hap
 
 ## Choose the holder
 
-`Disposable.Aggregate` holds one resource and leaves the old one to you when you replace it. `Disposable.Serial` disposes the old one. `Disposable.SingleAssignment` takes one resource, once. `Disposable.Collection` holds many and is covered in [dispose many resources](/guides/dispose-many-resources/). A resource handed to a holder that is already disposed is disposed at once, as [ADR-1004](https://github.com/NCodeGroup/NCode.Disposables/blob/main/docs/decisions/1004-a-resource-handed-to-a-disposed-holder-is-disposed.md) records.
+`Disposable.Aggregate` holds one resource and leaves the old one to you when you replace it. `Disposable.Serial` disposes the old one. `Disposable.SingleAssignment` takes one resource, once. `Disposable.Collection` holds many and is covered in [dispose many resources](/guides/dispose-many-resources/). A resource handed to a holder that is already disposed is disposed at once, as [ADR-1004](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1004-a-resource-handed-to-a-disposed-holder-is-disposed.md) records.
 
 <LifecycleTimeline figure="holders" />
 
